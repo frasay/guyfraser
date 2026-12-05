@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#F5F5F2" id="meta-theme-color" />
-  <meta name="description" content="Guy Fraser — moving images, handmade camera rigs, slitscan time studies, AI vibe-coded instruments, and web architecture." />
+  <meta name="description" content="Guy Fraser — moving images, handmade camera rigs, slitscan time studies, AI vibe-coded educational explainers, and web architecture." />
   <meta property="og:title" content="Guy Fraser — Cinema, Code &amp; the Quiet Architecture of Attention" />
-  <meta property="og:description" content="An artistic portfolio, screening room, and interactive software playground by Guy Fraser." />
+  <meta property="og:description" content="An artistic portfolio, screening room, and interactive software showcase by Guy Fraser." />
   <meta property="og:type" content="website" />
   <title>Guy Fraser — Film, AI Lab &amp; Archive</title>
 
@@ -20,6 +20,9 @@
 
   <!-- Canonical Brand Design Tokens -->
   <link rel="stylesheet" href="./tokens.css" />
+
+  <!-- Cloudflare Turnstile for FormGate Contact Form -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <style>
     *, *::before, *::after {
@@ -221,6 +224,12 @@
         border-color var(--gf-dur-fast) ease;
     }
 
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
     .btn-primary {
       background: var(--gf-ink-primary);
       color: var(--gf-bg-canvas);
@@ -288,7 +297,7 @@
       font-size: var(--gf-text-lead);
       color: var(--gf-ink-secondary);
       line-height: 1.55;
-      max-width: 52ch;
+      max-width: 54ch;
     }
 
     /* =====================================================================
@@ -601,13 +610,6 @@
       gap: 8px;
     }
 
-    .film-card-title-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
     .film-title {
       font-family: var(--gf-font-serif);
       font-style: italic;
@@ -642,7 +644,7 @@
     }
 
     /* =====================================================================
-       03. EXHIBITION II — OBSIDIAN AI VIBE CODING LAB (PERMANENT DARK ROOM)
+       03. EXHIBITION II — OBSIDIAN AI VIBE CODING LAB (2x2 EXHIBITION MATRIX)
        ===================================================================== */
     .obsidian-band {
       background: #0A0A0B;
@@ -660,15 +662,25 @@
       color: #A4A6AA;
     }
 
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.25rem, 2.4vw, 1.75rem);
+    }
+
+    @media (min-width: 860px) {
+      .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     .lab-card {
       background: #141517;
       border: 1px solid #26282C;
       border-radius: var(--gf-radius-sharp);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
+      padding: clamp(1.5rem, 2.8vw, 2.25rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 22px;
       transition: border-color 0.3s var(--gf-ease-architectural), transform 0.35s var(--gf-ease-architectural);
     }
 
@@ -677,35 +689,72 @@
       transform: translateY(-3px);
     }
 
-    .lab-card-primary { grid-column: span 12; }
-    .lab-card-secondary { grid-column: span 12; }
-
-    @media (min-width: 960px) {
-      .lab-card-primary { grid-column: span 7; }
-      .lab-card-secondary { grid-column: span 5; }
+    .lab-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--gf-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
     }
 
-    .lab-terminal {
+    .lab-badge-lime { color: #C8F135; }
+    .lab-badge-gold { color: #D4A359; }
+    .lab-badge-muted { color: #7A7D82; }
+
+    .lab-card h3 {
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #F2F1EC;
+    }
+
+    .lab-card h3 em {
+      font-family: var(--gf-font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .lab-card p {
+      color: #A4A6AA;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .lab-spec-line {
       background: #0A0A0B;
       border: 1px solid #26282C;
-      padding: 16px;
+      padding: 12px 14px;
       font-family: var(--gf-font-mono);
-      font-size: 11.5px;
-      line-height: 1.7;
+      font-size: 11px;
+      line-height: 1.6;
       color: #A4A6AA;
     }
 
-    .lab-terminal .lime { color: #C8F135; }
-    .lab-terminal .rec { color: #E84C38; }
+    .lab-spec-line .hl-lime { color: #C8F135; }
+    .lab-spec-line .hl-rec { color: #E84C38; }
+
+    .lab-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid #26282C;
+    }
 
     .lab-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .lab-tag {
-      padding: 4px 9px;
+      padding: 4px 8px;
       border: 1px solid #26282C;
       font-family: var(--gf-font-mono);
       font-size: 10px;
@@ -757,7 +806,7 @@
 
     @media (min-width: 768px) {
       .archive-row {
-        grid-template-columns: 56px 1.4fr 1fr 90px 40px;
+        grid-template-columns: 56px 1.4fr 1fr 110px 40px;
       }
     }
 
@@ -922,7 +971,131 @@
     }
 
     /* =====================================================================
-       06. COLOPHON FOOTER
+       06. CORRESPONDENCE — FORMGATE CONTACT SECTION
+       ===================================================================== */
+    .contact-left { grid-column: span 12; }
+    .contact-right { grid-column: span 12; }
+
+    @media (min-width: 960px) {
+      .contact-left { grid-column: span 5; padding-right: 28px; }
+      .contact-right { grid-column: span 7; }
+    }
+
+    .contact-card {
+      background: var(--gf-bg-surface);
+      border: 1px solid var(--gf-border-hairline);
+      border-radius: var(--gf-radius-sharp);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      font-family: var(--gf-font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gf-ink-secondary);
+    }
+
+    .field label .req {
+      color: var(--gf-accent-primary);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--gf-bg-canvas);
+      border: 1px solid var(--gf-border-hairline);
+      border-radius: var(--gf-radius-sharp);
+      color: var(--gf-ink-primary);
+      font-family: var(--gf-font-sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gf-accent-primary);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 128px;
+    }
+
+    .field-error {
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      color: var(--gf-accent-editorial);
+      min-height: 15px;
+    }
+
+    .turnstile-wrap {
+      margin-bottom: 20px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--gf-border-hairline);
+      font-family: var(--gf-font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .form-status.success {
+      border-color: var(--gf-accent-primary);
+      background: var(--gf-bg-subtle);
+      color: var(--gf-ink-primary);
+    }
+
+    .form-status.error {
+      border-color: var(--gf-accent-editorial);
+      color: var(--gf-accent-editorial);
+    }
+
+    .contact-meta-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--gf-border-hairline);
+      font-family: var(--gf-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gf-ink-muted);
+      line-height: 1.8;
+    }
+
+    /* =====================================================================
+       07. COLOPHON FOOTER
        ===================================================================== */
     .site-footer {
       padding-block: 48px 36px;
@@ -949,8 +1122,7 @@
       color: var(--gf-ink-secondary);
     }
 
-    .footer-links a:hover,
-    .footer-links button:hover {
+    .footer-links a:hover {
       color: var(--gf-accent-primary);
     }
 
@@ -968,7 +1140,7 @@
     }
 
     /* =====================================================================
-       DIALOGS — OBSIDIAN CINEMA SCREENING ROOM & IDEA LAB
+       DIALOG — OBSIDIAN CINEMA SCREENING ROOM
        ===================================================================== */
     dialog.gf-cinema-modal {
       margin: auto;
@@ -1037,78 +1209,6 @@
       border: 0;
       display: block;
     }
-
-    /* Lab Form Inputs */
-    .lab-field label {
-      display: block;
-      font-family: var(--gf-font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #A4A6AA;
-      margin-bottom: 8px;
-    }
-
-    .lab-field textarea,
-    .lab-field select {
-      width: 100%;
-      background: #141517;
-      border: 1px solid #26282C;
-      border-radius: var(--gf-radius-sharp);
-      color: #F2F1EC;
-      padding: 12px 14px;
-      font-family: var(--gf-font-sans);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .lab-field textarea:focus,
-    .lab-field select:focus {
-      outline: 1px solid #C8F135;
-      border-color: #C8F135;
-    }
-
-    .seed-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-block: 14px 18px;
-    }
-
-    .seed-btn {
-      padding: 6px 11px;
-      border: 1px solid #26282C;
-      border-radius: var(--gf-radius-sharp);
-      font-family: var(--gf-font-mono);
-      font-size: 10.5px;
-      color: #A4A6AA;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .seed-btn:hover {
-      border-color: #C8F135;
-      color: #C8F135;
-    }
-
-    .lab-output-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    @media (min-width: 720px) {
-      .lab-output-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .lab-result-card {
-      background: #141517;
-      border: 1px solid #26282C;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
   </style>
 </head>
 <body>
@@ -1137,10 +1237,11 @@
         <a href="#lab">02 AI Lab</a>
         <a href="#archive">03 Archive</a>
         <a href="#bio">04 Bio</a>
+        <a href="#contact">05 Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-compact" data-open-lab>Idea Lab ↗</button>
+        <a href="#contact" class="btn btn-outline btn-compact">Contact ↓</a>
         <button type="button" id="theme-toggle" class="btn btn-accent btn-compact" aria-label="Switch between Daylight Gallery and Obsidian Lab modes">
           ● Obsidian
         </button>
@@ -1162,12 +1263,12 @@
             </div>
 
             <p class="hero-aphorism">
-              Handmade LEGO &amp; VCR camera rigs, slitscan time studies, and AI vibe-coded instruments — assembled slowly, edited ruthlessly.
+              Handmade LEGO &amp; VCR camera rigs, slitscan time studies, and AI vibe-coded educational sites — assembled slowly, edited ruthlessly.
             </p>
 
             <div class="hero-actions">
               <a href="#film" class="btn btn-primary magnetic">Enter Exhibition ↓</a>
-              <button type="button" class="btn btn-outline magnetic" data-open-lab>Open the What-If Machine ↗</button>
+              <a href="#lab" class="btn btn-outline magnetic">Explore AI Lab ↓</a>
             </div>
           </div>
 
@@ -1189,7 +1290,7 @@
         <div class="hero-rail">
           <div>Curator<span><strong>Guy Fraser</strong></span></div>
           <div>Foreground<span><strong>Film &amp; AI Vibe Coding</strong></span></div>
-          <div>Index<span><strong><span id="hero-work-count">07</span> Works &amp; Counting</strong></span></div>
+          <div>Index<span><strong><span id="hero-work-count">11</span> Works &amp; Counting</strong></span></div>
           <div>Coordinates<span><strong>36.8485° S · Auckland / World</strong></span></div>
         </div>
       </div>
@@ -1218,80 +1319,128 @@
       </div>
     </section>
 
-    <!-- 03. EXHIBITION II — AI VIBE CODING LAB (OBSIDIAN SHOWCASE) -->
+    <!-- 03. EXHIBITION II — AI VIBE CODING LAB (OBSIDIAN 2x2 EXHIBITION MATRIX) -->
     <section id="lab" class="obsidian-band">
       <div class="container">
         <div class="section-head-split">
           <div>
             <span class="section-eyebrow">02 / OBSIDIAN LAB — AI VIBE CODING</span>
-            <h2 class="section-title" style="color: #F2F1EC;">Playable <span class="font-serif" style="font-style: italic; color: #D4A359;">Machines</span> &amp; Prompts</h2>
+            <h2 class="section-title" style="color: #F2F1EC;">Playable <span class="font-serif" style="font-style: italic; color: #D4A359;">Explainers</span> &amp; Experiments</h2>
             <p class="section-lead" style="margin-top: 12px;">
-              Small software instruments dreamed up on rainy Sundays and shipped before Monday — following strange ideas straight into live browser code.
+              Vibe-coded educational sites and interactive browser builds — turning tangled public-interest topics and playful detours into things you can actually explore.
             </p>
           </div>
           <span class="font-mono" style="font-size: 11px; letter-spacing: 0.1em; color: #7A7D82; text-transform: uppercase;">
-            ● LAB TELEMETRY · 60FPS · ZERO BLOAT
+            04 LIVE BUILDS · EDUCATIONAL &amp; PLAYABLE
           </span>
         </div>
 
-        <div class="grid-12">
-          <!-- Featured Vibe-Coded Project: Bigfoot Arcade Runner -->
-          <article class="lab-card lab-card-primary">
-            <div style="display: flex; flex-direction: column; gap: 18px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;" class="font-mono">
-                <span style="font-size: 11px; letter-spacing: 0.1em; color: #C8F135;">INSTRUMENT 01 · PLAYABLE EXPERIMENT</span>
-                <span style="font-size: 11px; color: #7A7D82;">LIVE IN BROWSER</span>
+        <div class="lab-grid">
+          <!-- 01. Smith v Fonterra -->
+          <article class="lab-card">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="lab-card-meta">
+                <span class="lab-badge-lime">01 · VIBE-CODED EDUCATIONAL SITE</span>
+                <span class="lab-badge-muted">CIVIC / LAW</span>
               </div>
-
-              <h3 style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.025em;">
-                Bigfoot Arcade Runner
-              </h3>
-
-              <p style="color: #A4A6AA; font-size: 15px; max-width: 56ch;">
-                An unapologetically playful arcade runner born from pure vibe coding — proof that following an absurd premise all the way into playable code beats writing a slide deck about it.
+              <h3>Smith v Fonterra — <em>The Case They Tried to Kill</em></h3>
+              <p>
+                An interactive educational explainer unpacking Aotearoa’s landmark climate litigation — breaking down the legal arguments, corporate pushback, and why the Supreme Court decision matters.
               </p>
-
-              <div class="lab-terminal" aria-hidden="true">
-                <div><span class="rec">● REC</span> &nbsp;repo: frasay/bigfoot-arcade</div>
-                <div>&gt; build.ethos: "follow a strange idea until someone can press Spacebar"</div>
-                <div><span class="lime">&gt; status: PLAYABLE · INSTANT LAUNCH</span></div>
+              <div class="lab-spec-line">
+                <span class="hl-lime">&gt; url:</span> frasay.github.io/SVF/
               </div>
             </div>
+            <div class="lab-card-foot">
+              <div class="lab-tags">
+                <span class="lab-tag">Educational</span>
+                <span class="lab-tag">Climate Law</span>
+                <span class="lab-tag">Vibe Coded</span>
+              </div>
+              <a href="https://frasay.github.io/SVF/" target="_blank" rel="noopener noreferrer" class="btn btn-lime magnetic">
+                Open Explainer ↗
+              </a>
+            </div>
+          </article>
 
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid #26282C;">
+          <!-- 02. Why the LNG Plan Makes No Sense -->
+          <article class="lab-card">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="lab-card-meta">
+                <span class="lab-badge-lime">02 · VIBE-CODED EDUCATIONAL SITE</span>
+                <span class="lab-badge-muted">ENERGY / POLICY</span>
+              </div>
+              <h3>Why the LNG Plan <em>Makes No Sense</em></h3>
+              <p>
+                A visual, plain-English policy deep-dive dissecting New Zealand’s proposed LNG import terminal — pairing clear economics and climate maths with sharp editorial pacing.
+              </p>
+              <div class="lab-spec-line">
+                <span class="hl-lime">&gt; url:</span> frasay.github.io/lngno/
+              </div>
+            </div>
+            <div class="lab-card-foot">
+              <div class="lab-tags">
+                <span class="lab-tag">Educational</span>
+                <span class="lab-tag">Energy Policy</span>
+                <span class="lab-tag">Vibe Coded</span>
+              </div>
+              <a href="https://frasay.github.io/lngno/" target="_blank" rel="noopener noreferrer" class="btn btn-lime magnetic">
+                Open Explainer ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 03. NZ Election 2026 Explainer -->
+          <article class="lab-card">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="lab-card-meta">
+                <span class="lab-badge-lime">03 · VIBE-CODED EDUCATIONAL SITE</span>
+                <span class="lab-badge-muted">MMP / DATA</span>
+              </div>
+              <h3>66 — <em>NZ Election 2026: The Count Isn’t Over</em></h3>
+              <p>
+                An independent interactive explainer of New Zealand’s 2026 election mechanics: the parliamentary overhang, the 66-seat majority threshold, and how 399,365 special votes could shift the final result.
+              </p>
+              <div class="lab-spec-line">
+                <span class="hl-lime">&gt; url:</span> frasay.github.io/election26/
+              </div>
+            </div>
+            <div class="lab-card-foot">
+              <div class="lab-tags">
+                <span class="lab-tag">Educational</span>
+                <span class="lab-tag">Election Data</span>
+                <span class="lab-tag">Vibe Coded</span>
+              </div>
+              <a href="https://frasay.github.io/election26/nz-election-2026-explainer.html" target="_blank" rel="noopener noreferrer" class="btn btn-lime magnetic">
+                Open Explainer ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 04. Bigfoot Arcade Runner -->
+          <article class="lab-card">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="lab-card-meta">
+                <span class="lab-badge-gold">04 · PLAYABLE EXPERIMENT</span>
+                <span class="lab-badge-muted">ARCADE / CANVAS</span>
+              </div>
+              <h3>Bigfoot <em>Arcade Runner</em></h3>
+              <p>
+                An unapologetically playful browser runner built by following a late-night premise straight into playable code — proof that a working prototype beats forty slides every time.
+              </p>
+              <div class="lab-spec-line">
+                <span class="hl-rec">● PLAYABLE</span> &nbsp;frasay.github.io/bigfoot-arcade/
+              </div>
+            </div>
+            <div class="lab-card-foot">
               <div class="lab-tags">
                 <span class="lab-tag">Vibe Coding</span>
                 <span class="lab-tag">Arcade Game</span>
                 <span class="lab-tag">Canvas</span>
               </div>
-              <a href="https://frasay.github.io/bigfoot-arcade/" target="_blank" rel="noopener noreferrer" class="btn btn-lime magnetic">
+              <a href="https://frasay.github.io/bigfoot-arcade/" target="_blank" rel="noopener noreferrer" class="btn btn-obsidian-outline magnetic">
                 Play Bigfoot Runner ↗
               </a>
-            </div>
-          </article>
-
-          <!-- Featured Interactive Tool: The What-If Machine -->
-          <article class="lab-card lab-card-secondary">
-            <div style="display: flex; flex-direction: column; gap: 16px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;" class="font-mono">
-                <span style="font-size: 11px; letter-spacing: 0.1em; color: #D4A359;">INSTRUMENT 02 · IDEA LAB</span>
-                <span style="font-size: 11px; color: #7A7D82;">INTERACTIVE</span>
-              </div>
-
-              <h3 class="font-serif" style="font-size: clamp(1.75rem, 2.8vw, 2.35rem); font-style: italic; line-height: 1.08;">
-                The What-If Machine
-              </h3>
-
-              <p style="color: #A4A6AA; font-size: 14.5px;">
-                Got a half-baked premise, a mood, or an unlikely collision? Feed it a spark and get three sharp director's angles — one film study, one vibe-coded toy, one live experiment.
-              </p>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid #26282C;">
-              <span class="font-mono" style="font-size: 10.5px; color: #7A7D82;">CLIENT-SIDE ENGINE · INSTANT</span>
-              <button type="button" class="btn btn-obsidian-outline magnetic" data-open-lab>
-                Launch Idea Lab ↗
-              </button>
             </div>
           </article>
         </div>
@@ -1304,7 +1453,7 @@
         <div class="section-head-split">
           <div>
             <span class="section-eyebrow">03 / THE ARCHIVE INDEX — COMPLETE CATALOGUE</span>
-            <h2 class="section-title">Film, Web &amp; <span class="font-serif" style="font-style: italic;">Selected Notes</span></h2>
+            <h2 class="section-title">Film, Web &amp; <span class="font-serif" style="font-style: italic;">Selected Works</span></h2>
           </div>
           <span class="font-mono" style="font-size: 11px; letter-spacing: 0.09em; color: var(--gf-ink-muted); text-transform: uppercase;">
             HOVER ANY ROW FOR PREVIEW PORTAL
@@ -1328,7 +1477,7 @@
             </h2>
 
             <p style="margin-top: 22px; color: var(--gf-ink-secondary); font-size: 15px;">
-              A camera rig wired out of LEGO Technic and salvaged VCR gears. A slice of video that rearranges time. A Bigfoot arcade game built by following a late-night thought into code. Different mediums, same instinct: make something, watch what breaks, follow the spark.
+              A camera rig wired out of LEGO Technic and salvaged VCR gears. A slice of video that rearranges time. Interactive public-interest explainers and arcade games built by following curiosity straight into code. Different mediums, same instinct: make something, watch what reveals itself, follow the spark.
             </p>
 
             <blockquote class="bio-pullquote">
@@ -1355,8 +1504,79 @@
               <div class="principle-num">03</div>
               <div>
                 <h3>Keep the happy accidents.</h3>
-                <p>The unexpected drift in a homemade rig or a sideways AI output isn't always a flaw — half the time, it's the whole piece.</p>
+                <p>The unexpected drift in a homemade rig or a sideways AI build isn't always a flaw — half the time, it's the whole piece.</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. CORRESPONDENCE — FORMGATE CONTACT SECTION -->
+    <section id="contact" class="exhibition-section">
+      <div class="container">
+        <div class="grid-12">
+          <div class="contact-left">
+            <span class="section-eyebrow">05 / CORRESPONDENCE</span>
+            <h2 class="section-title">
+              Say hello, or send a <span class="font-serif" style="font-style: italic; color: var(--gf-accent-editorial);">curious brief.</span>
+            </h2>
+            <p class="section-lead" style="margin-top: 16px;">
+              Film collaborations, vibe-coding rabbit holes, speaking notes, or a conversation about untangling digital complexity.
+            </p>
+
+            <div class="contact-meta-note">
+              <div>DELIVERY · SELF-HOSTED FORMGATE WORKER</div>
+              <div>PROTECTION · CLOUDFLARE TURNSTILE + HONEYPOT</div>
+              <div>LOCATION · TĀMAKI MAKAURAU / AUCKLAND, NZ</div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <div class="contact-card">
+              <form id="contact-form" novalidate>
+                <!-- FormGate Honeypot Field -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="fg-website">Website</label>
+                  <input type="text" id="fg-website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="fg-name">Your Name <span class="req">*</span></label>
+                    <input type="text" id="fg-name" name="name" placeholder="Alex Mercer" required minlength="2" maxlength="100" autocomplete="name" />
+                    <span class="field-error" data-error-for="name"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="fg-email">Email Address <span class="req">*</span></label>
+                    <input type="email" id="fg-email" name="email" placeholder="alex@example.com" required maxlength="254" autocomplete="email" />
+                    <span class="field-error" data-error-for="email"></span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="fg-subject">Subject</label>
+                  <input type="text" id="fg-subject" name="subject" placeholder="Film, vibe coding, or a stray thought" maxlength="150" />
+                  <span class="field-error" data-error-for="subject"></span>
+                </div>
+
+                <div class="field">
+                  <label for="fg-message">Message <span class="req">*</span></label>
+                  <textarea id="fg-message" name="message" rows="5" placeholder="What are you working on, or what caught your eye?" required minlength="5" maxlength="5000"></textarea>
+                  <span class="field-error" data-error-for="message"></span>
+                </div>
+
+                <!-- Cloudflare Turnstile Widget (FormGate public sitekey) -->
+                <div class="turnstile-wrap">
+                  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXxYi45DsrmvA7Y" data-theme="auto"></div>
+                  <span class="field-error" data-error-for="turnstile"></span>
+                </div>
+
+                <button type="submit" id="fg-submit" class="btn btn-primary magnetic">Send Note →</button>
+
+                <div id="fg-status" class="form-status" role="status" aria-live="polite" hidden></div>
+              </form>
             </div>
           </div>
         </div>
@@ -1364,7 +1584,7 @@
     </section>
   </main>
 
-  <!-- 06. COLOPHON & SISTER-BRAND FOOTER -->
+  <!-- 07. COLOPHON & SISTER-BRAND FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -1374,21 +1594,22 @@
             <span>GUY FRASER</span>
           </div>
           <p style="font-size: 13.5px; color: var(--gf-ink-secondary); max-width: 42ch;">
-            An independent screening room and software playground. Always a work in progress.
+            An independent screening room and software showcase. Always a work in progress.
           </p>
         </div>
 
         <div class="footer-links">
           <a href="#film">Film</a>
-          <a href="https://frasay.github.io/bigfoot-arcade/" target="_blank" rel="noopener noreferrer">Play Bigfoot ↗</a>
-          <button type="button" data-open-lab>Idea Lab ↗</button>
+          <a href="#lab">AI Lab</a>
+          <a href="#archive">Archive</a>
+          <a href="#contact">Contact</a>
           <a href="#">Top ↑</a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>© <span id="year"></span> Guy Fraser · Experiment Continuously</span>
-        <span>Part of the Guy Fraser Index · Sister Publication: <a href="https://aucklandia.com" target="_blank" rel="noopener noreferrer" style="color: var(--gf-ink-primary); text-decoration: underline; text-underline-offset: 3px;">Aucklandia</a></span>
+        <span>Part of the Guy Fraser Index · Sister Publication: <a href="https://frasay.github.io/aucklandia/" target="_blank" rel="noopener noreferrer" style="color: var(--gf-ink-primary); text-decoration: underline; text-underline-offset: 3px;">Aucklandia</a></span>
       </div>
     </div>
   </footer>
@@ -1419,61 +1640,23 @@
     </div>
   </dialog>
 
-  <!-- IDEA LAB / WHAT-IF MACHINE MODAL -->
-  <dialog id="lab-dialog" class="gf-cinema-modal" closedby="any" aria-labelledby="lab-title">
-    <div class="modal-bar">
-      <div style="display: flex; align-items: center; gap: 12px;">
-        <span class="font-mono" style="font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; background: #C8F135; color: #0A0A0B; font-weight: 600; text-transform: uppercase;">AI LAB</span>
-        <span class="font-mono" style="font-size: 10.5px; letter-spacing: 0.08em; color: #A4A6AA; text-transform: uppercase;">HUMAN SPARK · MACHINE SIDEKICK</span>
-      </div>
-      <button type="button" class="modal-close" data-close-dialog aria-label="Close Idea Lab">ESC / Close ✕</button>
-    </div>
-
-    <div class="modal-body">
-      <h2 id="lab-title" class="font-serif" style="font-size: clamp(1.75rem, 3vw, 2.4rem); font-style: italic; line-height: 1.08; margin-bottom: 8px;">
-        The What-If Machine.
-      </h2>
-      <p style="color: #A4A6AA; font-size: 14px; max-width: 60ch; margin-bottom: 20px;">
-        Drop in a subject, a mood, or an unfinished question. Synthesize three unexpected creative treatments — film study, playable web toy, and live prototype.
-      </p>
-
-      <form id="lab-form">
-        <div class="lab-field">
-          <label for="idea-input">What are you curious about?</label>
-          <textarea id="idea-input" required minlength="6" maxlength="600" rows="3" placeholder="What if a city could remember everyone who passed through it?"></textarea>
-        </div>
-
-        <div class="seed-row" aria-label="Example prompts">
-          <button type="button" class="seed-btn" data-seed="What if we could film the hidden rhythms of an ordinary street using a handmade camera rig?">Hidden rhythms</button>
-          <button type="button" class="seed-btn" data-seed="How could we turn the feeling of getting lost in a forest into a playful browser experiment?">Digital folklore</button>
-          <button type="button" class="seed-btn" data-seed="Design a playful AI workshop where a small creative team imagines surprising futures for everyday objects.">Everyday futures</button>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
-          <div class="lab-field" style="flex: 1; min-width: 220px;">
-            <label for="idea-medium">Tilt the lens toward</label>
-            <select id="idea-medium">
-              <option value="Surprise me">Surprise me</option>
-              <option value="Experimental video">Experimental video</option>
-              <option value="Playable web experiment">Playable web experiment</option>
-              <option value="Creative AI workshop">Creative AI workshop</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-lime">Synthesize 03 Directions ↗</button>
-        </div>
-      </form>
-
-      <div id="lab-status" role="status" class="font-mono" style="margin-top: 16px; font-size: 11px; color: #C8F135; letter-spacing: 0.08em;"></div>
-      <div id="lab-results" class="lab-output-grid"></div>
-    </div>
-  </dialog>
-
   <script>
     (() => {
       'use strict';
 
       /* =====================================================================
-         1. CATALOGUE DATA (All 6 existing YouTube embeds + Bigfoot preserved)
+         0. FORMGATE CONFIGURATION
+            Uses your live FormGate Cloudflare Worker. `demo-site` already
+            allows https://frasay.github.io out of the box; swap `siteKey`
+            to a dedicated key (e.g. "guyfraser") once created in FormGate Admin.
+         ===================================================================== */
+      const FORMGATE_CONFIG = {
+        endpoint: 'https://formgate-worker.formgate-worker.workers.dev/submit',
+        siteKey: 'demo-site'
+      };
+
+      /* =====================================================================
+         1. CATALOGUE DATA (All 6 YouTube films + 4 AI Lab builds + Aucklandia)
          ===================================================================== */
       const FILMS = [
         {
@@ -1550,22 +1733,55 @@
         })),
         {
           num: '07',
+          title: 'Smith v Fonterra — The Case They Tried to Kill',
+          medium: 'Vibe-Coded Educational Site · Law',
+          year: 'Web',
+          kind: 'link',
+          url: 'https://frasay.github.io/SVF/',
+          previewColor: '#D6331F',
+          previewBg: '#141517',
+          previewLabel: 'SVF · CLIMATE LAW EXPLAINER'
+        },
+        {
+          num: '08',
+          title: 'Why the LNG Plan Makes No Sense',
+          medium: 'Vibe-Coded Educational Site · Policy',
+          year: 'Web',
+          kind: 'link',
+          url: 'https://frasay.github.io/lngno/',
+          previewColor: '#D4A359',
+          previewBg: '#0A0A0B',
+          previewLabel: 'LNGNO · ENERGY EXPLAINER'
+        },
+        {
+          num: '09',
+          title: '66 — NZ Election 2026: The Count Isn’t Over',
+          medium: 'Vibe-Coded Educational Site · MMP',
+          year: 'Web',
+          kind: 'link',
+          url: 'https://frasay.github.io/election26/nz-election-2026-explainer.html',
+          previewColor: '#C8F135',
+          previewBg: '#0A0A0B',
+          previewLabel: '66 · NZ ELECTION EXPLAINER'
+        },
+        {
+          num: '10',
           title: 'Bigfoot Arcade Runner',
           medium: 'AI Vibe Coding · Playable Game',
           year: 'Web',
           kind: 'link',
           url: 'https://frasay.github.io/bigfoot-arcade/',
           previewColor: '#C8F135',
-          previewBg: '#0A0A0B',
+          previewBg: '#141517',
           previewLabel: 'BIGFOOT ARCADE · PLAY'
         },
         {
-          num: '08',
+          num: '11',
           title: 'Aucklandia — City Guide & Musings',
           medium: 'Web Architecture · Sister Brand',
           year: 'Editorial',
           kind: 'link',
-          url: 'https://aucklandia.com',
+          url: 'https://frasay.github.io/aucklandia/',
           previewColor: '#D95326',
           previewBg: '#F2EFE7',
           previewLabel: 'AUCKLANDIA · TĀMAKI'
@@ -1661,9 +1877,7 @@
               <span class="screen-pill">▶ Screen Film</span>
             </div>
             <div class="film-card-body">
-              <div class="film-card-title-row">
-                <h3 class="film-title">${film.title}</h3>
-              </div>
+              <h3 class="film-title">${film.title}</h3>
               <p class="film-caption">${film.description}</p>
             </div>
           `;
@@ -1746,10 +1960,11 @@
             if (entry.thumb) {
               portalMedia.innerHTML = `<img src="${entry.thumb}" alt="" />`;
             } else {
+              const fg = entry.previewBg === '#F2EFE7' ? '#0F1112' : '#F2F1EC';
               portalMedia.innerHTML = `<svg viewBox="0 0 268 146" style="width:100%;height:100%;display:block;">
                 <rect width="268" height="146" fill="${entry.previewBg}"/>
                 <circle cx="198" cy="64" r="38" fill="${entry.previewColor}" opacity="0.9"/>
-                <text x="16" y="128" fill="${entry.previewBg === '#0A0A0B' ? '#F2F1EC' : '#0F1112'}" font-family="monospace" font-size="10">${entry.previewLabel}</text>
+                <text x="16" y="128" fill="${fg}" font-family="monospace" font-size="10">${entry.previewLabel}</text>
               </svg>`;
             }
             pCurX = pTargetX = e.clientX;
@@ -1806,29 +2021,8 @@
         projectDialog.showModal();
       }
 
-      function teardownFilm() {
-        projectStage.innerHTML = '';
-      }
-
-      projectDialog.addEventListener('close', teardownFilm);
-      projectDialog.addEventListener('click', (e) => {
-        if (e.target === projectDialog) projectDialog.close();
-      });
-
-      /* =====================================================================
-         6. WORKING CLIENT-SIDE IDEA LAB / WHAT-IF MACHINE
-         ===================================================================== */
-      const labDialog = document.getElementById('lab-dialog');
-      const labForm = document.getElementById('lab-form');
-      const ideaInput = document.getElementById('idea-input');
-      const ideaMedium = document.getElementById('idea-medium');
-      const labStatus = document.getElementById('lab-status');
-      const labResults = document.getElementById('lab-results');
-
-      document.querySelectorAll('[data-open-lab]').forEach(btn => {
-        btn.addEventListener('click', () => labDialog.showModal());
-      });
-
+      projectDialog.addEventListener('close', () => { projectStage.innerHTML = ''; });
+      projectDialog.addEventListener('click', (e) => { if (e.target === projectDialog) projectDialog.close(); });
       document.querySelectorAll('[data-close-dialog]').forEach(btn => {
         btn.addEventListener('click', () => {
           const dlg = btn.closest('dialog');
@@ -1836,63 +2030,101 @@
         });
       });
 
-      labDialog.addEventListener('click', (e) => {
-        if (e.target === labDialog) labDialog.close();
-      });
+      /* =====================================================================
+         6. FORMGATE CONTACT FORM SUBMISSION HANDLER
+         ===================================================================== */
+      const contactForm = document.getElementById('contact-form');
+      const submitBtn = document.getElementById('fg-submit');
+      const statusBox = document.getElementById('fg-status');
 
-      document.querySelectorAll('[data-seed]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          ideaInput.value = btn.dataset.seed;
-          ideaInput.focus();
-        });
-      });
-
-      function synthesizeDirections(rawPrompt, medium) {
-        const clean = rawPrompt.trim().replace(/\s+/g, ' ');
-        const words = clean.replace(/[^a-zA-Z0-9\s'-]/g, '').split(/\s+/).filter(w => w.length > 3);
-        const anchor = words.slice(0, 3).join(' ') || 'the ordinary moment';
-        const focus = medium === 'Surprise me' ? 'cross-medium study' : medium.toLowerCase();
-
-        return [
-          {
-            num: '01 / FILM STUDY',
-            title: `Slitscan & Mechanical Drift: ${anchor}`,
-            note: `Mount a slow rotational rig on a single fixed threshold connected to "${clean.slice(0, 82)}${clean.length > 82 ? '…' : ''}". Shoot 40 minutes at 2fps, then slice time horizontally so movement turns into sculpture.`,
-            constraint: 'Constraint: 1 lens, 1 handmade gear ratio, ambient field audio only.'
-          },
-          {
-            num: '02 / VIBE-CODED INSTRUMENT',
-            title: `Interactive Browser Toy (${focus})`,
-            note: `Build a single-screen HTML5 Canvas prototype where pointer velocity scrubs through layers of "${anchor}" — shifting tempo, visual grain, and soundscape with zero instructions on screen.`,
-            constraint: 'Constraint: Ship a playable URL in one Sunday afternoon sprint.'
-          },
-          {
-            num: '03 / EDITORIAL & LIVE PROTOTYPE',
-            title: `Field Notebook & 60-Minute Workshop`,
-            note: `Turn "${clean.slice(0, 74)}${clean.length > 74 ? '…' : ''}" into three provocations on printed cards — pair an AI rapid-sketch loop with physical photography to surface one unexpected angle worth making real.`,
-            constraint: 'Constraint: No slide decks; every participant leaves with a tangible artifact.'
-          }
-        ];
+      function clearFormErrors() {
+        document.querySelectorAll('.field-error').forEach(el => { el.textContent = ''; });
+        statusBox.hidden = true;
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
       }
 
-      labForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const prompt = ideaInput.value.trim();
-        if (prompt.length < 6) return;
+      function showFieldErrors(fields = {}) {
+        for (const [key, msg] of Object.entries(fields)) {
+          const el = document.querySelector(`[data-error-for="${key}"]`);
+          if (el) el.textContent = msg;
+        }
+      }
 
-        const medium = ideaMedium.value;
-        const directions = synthesizeDirections(prompt, medium);
-        labStatus.textContent = `● SYNTHESIZED 03 DIRECTIONS · LENS: ${medium.toUpperCase()}`;
+      function showFormStatus(type, msg) {
+        statusBox.hidden = false;
+        statusBox.className = `form-status ${type}`;
+        statusBox.textContent = msg;
+      }
 
-        labResults.innerHTML = directions.map(d => `
-          <div class="lab-result-card">
-            <span class="font-mono" style="font-size: 10px; color: #C8F135; letter-spacing: 0.09em;">${d.num}</span>
-            <h3 class="font-serif" style="font-size: 20px; font-style: italic; line-height: 1.15; color: #F2F1EC;">${d.title}</h3>
-            <p style="font-size: 13px; color: #A4A6AA; line-height: 1.6;">${d.note}</p>
-            <p class="font-mono" style="font-size: 10.5px; color: #D4A359; margin-top: auto; padding-top: 8px; border-top: 1px solid #26282C;">${d.constraint}</p>
-          </div>
-        `).join('');
-      });
+      function resetTurnstile() {
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          clearFormErrors();
+
+          const formData = new FormData(contactForm);
+          const name = String(formData.get('name') || '').trim();
+          const email = String(formData.get('email') || '').trim();
+          const subject = String(formData.get('subject') || '').trim();
+          const message = String(formData.get('message') || '').trim();
+          const website = String(formData.get('website') || '');
+          const turnstileToken = String(formData.get('cf-turnstile-response') || '');
+
+          const clientErrors = {};
+          if (name.length < 2) clientErrors.name = 'Please enter your name (at least 2 characters).';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) clientErrors.email = 'Please enter a valid email address.';
+          if (message.length < 5) clientErrors.message = 'Please enter a short message (at least 5 characters).';
+          if (!turnstileToken) clientErrors.turnstile = 'Please wait for the verification check to complete.';
+
+          if (Object.keys(clientErrors).length > 0) {
+            showFieldErrors(clientErrors);
+            showFormStatus('error', 'Please review the highlighted fields before sending.');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+
+          try {
+            const response = await fetch(FORMGATE_CONFIG.endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                site_key: FORMGATE_CONFIG.siteKey,
+                name,
+                email,
+                subject: subject || 'Note from guyfraser.com',
+                message,
+                website,
+                turnstile_token: turnstileToken
+              })
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (response.ok && result.ok) {
+              showFormStatus('success', result.message || 'Note received — thanks for getting in touch.');
+              contactForm.reset();
+              resetTurnstile();
+            } else {
+              if (result.fields) showFieldErrors(result.fields);
+              if (result.turnstile_reset) resetTurnstile();
+              showFormStatus('error', result.error || 'Could not send your note right now. Please try again.');
+            }
+          } catch {
+            showFormStatus('error', 'Could not reach FormGate right now. Please check your connection and try again.');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Note →';
+          }
+        });
+      }
 
       /* =====================================================================
          7. DUAL-MODE INTERACTIVE 3D WIREFRAME SCULPTURE (PAUSES OFFSCREEN)
@@ -1929,7 +2161,6 @@
           const isObsidian = rootEl.getAttribute('data-theme') === 'obsidian';
           ctx.clearRect(0, 0, width, height);
 
-          // Architectural Registration Marks
           ctx.strokeStyle = isObsidian ? 'rgba(242, 241, 236, 0.08)' : 'rgba(15, 17, 18, 0.09)';
           ctx.lineWidth = 0.75;
           for (let x = 28; x < width; x += 56) {
@@ -1941,7 +2172,6 @@
             }
           }
 
-          // 3D Torus-Time Sculpture
           const cx = width * 0.5;
           const cy = height * 0.5;
           const scale = Math.min(width, height) / 420;
@@ -1989,7 +2219,6 @@
             ctx.stroke();
           });
 
-          // Subtle 35mm grain specks strictly in Obsidian mode
           if (isObsidian && !paused) {
             ctx.fillStyle = 'rgba(242, 241, 236, 0.04)';
             for (let g = 0; g < 55; g++) {
@@ -2083,7 +2312,7 @@
       }, { passive: true });
 
       document.getElementById('year').textContent = new Date().getFullYear();
-      document.getElementById('hero-work-count').textContent = String(FILMS.length + 1).padStart(2, '0');
+      document.getElementById('hero-work-count').textContent = String(ARCHIVE_ENTRIES.length).padStart(2, '0');
 
       renderFilms();
       renderArchive();
