@@ -1,816 +1,2034 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth motion-reduce:scroll-auto">
+<html lang="en" data-theme="daylight">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10120f">
-  <meta name="description" content="Guy Fraser — video, handmade motion, slitscan experiments, and playful explorations with AI and code.">
-  <meta property="og:title" content="Guy Fraser — Time, code & possibility">
-  <meta property="og:description" content="Moving images. Unlikely machines. Playable ideas. An independent playground by Guy Fraser.">
-  <meta property="og:type" content="website">
-  <title>Guy Fraser — Time, code & possibility</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23b4a283'/><path d='M32 8v48M8 32h48M16 16l32 32M16 48l32-32' stroke='%2310120f' stroke-width='6'/></svg>">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F5F2" id="meta-theme-color" />
+  <meta name="description" content="Guy Fraser — moving images, handmade camera rigs, slitscan time studies, AI vibe-coded instruments, and web architecture." />
+  <meta property="og:title" content="Guy Fraser — Cinema, Code &amp; the Quiet Architecture of Attention" />
+  <meta property="og:description" content="An artistic portfolio, screening room, and interactive software playground by Guy Fraser." />
+  <meta property="og:type" content="website" />
+  <title>Guy Fraser — Film, AI Lab &amp; Archive</title>
+
+  <!-- Crisp Swiss Exhibition Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230F1112'/><rect x='14' y='14' width='36' height='36' fill='none' stroke='%23F5F5F2' stroke-width='3'/><circle cx='42' cy='22' r='6' fill='%23D6331F'/></svg>" />
+
+  <!-- Three-Voice Editorial Typography: Inter (Swiss Sans) + Instrument Serif (Cahiers Italic) + JetBrains Mono (Catalogue Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Canonical Brand Design Tokens -->
+  <link rel="stylesheet" href="./tokens.css" />
+
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root { color-scheme: dark; }
-    html { font-size: 16px; scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--gf-bg-canvas);
+      color: var(--gf-ink-primary);
+    }
+
     body {
-      background: #10120f;
-      color: #d4d1c4;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-      font-weight: 400;
-      line-height: 1.6;
+      background-color: var(--gf-bg-canvas);
+      color: var(--gf-ink-primary);
+      font-family: var(--gf-font-sans);
+      font-size: var(--gf-text-body);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--gf-ease-architectural), color 0.35s var(--gf-ease-architectural);
     }
-    ::selection { background: #b4a283; color: #10120f; }
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: #10120f; }
-    ::-webkit-scrollbar-thumb { background: #b4a283; border-radius: 5px; }
-    ::-webkit-scrollbar-thumb:hover { background: #d4c5a0; }
 
-    /* Layout & Typography */
-    header {
+    ::selection {
+      background-color: var(--gf-accent-primary);
+      color: var(--gf-accent-primary-ink);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Typography Utility Voices */
+    .font-serif {
+      font-family: var(--gf-font-serif);
+      font-weight: 400;
+    }
+
+    .font-mono {
+      font-family: var(--gf-font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1px Scroll Progress Hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gf-accent-primary);
+      z-index: 100;
+      pointer-events: none;
+      transform-origin: left;
+    }
+
+    /* Container & 12-Column Swiss Grid Spine */
+    .container {
+      width: 100%;
+      max-width: var(--gf-container-max);
+      margin-inline: auto;
+      padding-inline: var(--gf-margin-x);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gf-gutter);
+    }
+
+    /* Architectural Sticky Masthead */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      background: rgba(16,18,15,0.9);
-      backdrop-filter: blur(12px);
+      z-index: 40;
+      border-bottom: 1px solid var(--gf-border-hairline);
+      background-color: color-mix(in srgb, var(--gf-bg-canvas) 90%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
-    nav {
-      max-width: 1600px;
-      margin: 0 auto;
+
+    .header-inner {
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 40px;
-      padding: 20px 20px;
+      gap: 24px;
     }
-    @media (max-width: 768px) { nav { gap: 20px; padding: 20px; } }
-    .logo { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
-    .logo span { color: #b4a283; }
-    nav a, nav button { font-size: 14px; color: #a8a89a; transition: color 0.2s; border: none; background: none; cursor: pointer; }
-    nav a:hover, nav button:hover { color: #b4a283; }
-    nav .cta { border: 1px solid rgba(255,255,255,0.2); padding: 10px 16px; border-radius: 20px; font-size: 13px; transition: border-color 0.2s; }
-    nav .cta:hover { border-color: #b4a283; color: #b4a283; }
 
-    main { max-width: 1600px; margin: 0 auto; }
-    section { padding: 60px 20px; }
-    @media (min-width: 768px) { section { padding: 80px 40px; } }
-    @media (min-width: 1024px) { section { padding: 100px 60px; } }
-
-    .hero { position: relative; }
-    .hero h1 {
-      font-size: 60px;
-      line-height: 1;
-      letter-spacing: -0.065em;
-      font-weight: 500;
-      margin-bottom: 30px;
-    }
-    @media (min-width: 640px) { .hero h1 { font-size: 80px; } }
-    @media (min-width: 1280px) { .hero h1 { font-size: 112px; } }
-    .hero h1 em { font-style: italic; font-weight: 400; }
-    .hero h1 .accent { color: #b4a283; font-family: Georgia, serif; }
-    .hero p { max-width: 480px; margin: 30px 0; color: #a8a89a; line-height: 1.8; }
-    .hero .cta-group { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 40px; }
-    .button {
+    .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 24px;
-      border-radius: 20px;
-      font-size: 14px;
+      gap: 10px;
+      font-family: var(--gf-font-mono);
+      font-size: 12px;
       font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-decoration: none;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
-    .button.primary { background: #b4a283; color: #10120f; }
-    .button.primary:hover { background: #c4b29a; }
-    .button.secondary { border: 1px solid #8b8b7d; color: #d4d1c4; padding: 10px 14px; font-size: 13px; }
-    .button.secondary:hover { border-color: #b4a283; color: #b4a283; }
 
-    .canvas-stage {
+    .wordmark-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gf-accent-primary);
+      display: inline-block;
+    }
+
+    .site-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gf-ink-muted);
+    }
+
+    @media (min-width: 900px) {
+      .site-nav { display: flex; }
+    }
+
+    .site-nav a {
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--gf-dur-fast) ease;
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--gf-ink-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--gf-ease-architectural);
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--gf-ink-primary);
+    }
+
+    .site-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons (Sharp Swiss 2px Discipline) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--gf-radius-sharp);
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition:
+        transform 0.24s var(--gf-ease-architectural),
+        background-color var(--gf-dur-fast) ease,
+        color var(--gf-dur-fast) ease,
+        border-color var(--gf-dur-fast) ease;
+    }
+
+    .btn-primary {
+      background: var(--gf-ink-primary);
+      color: var(--gf-bg-canvas);
+      border: 1px solid var(--gf-ink-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--gf-accent-primary);
+      color: var(--gf-accent-primary-ink);
+      border-color: var(--gf-accent-primary);
+    }
+
+    .btn-accent {
+      background: var(--gf-accent-primary);
+      color: var(--gf-accent-primary-ink);
+      border: 1px solid var(--gf-accent-primary);
+    }
+
+    .btn-accent:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gf-border-hairline);
+      color: var(--gf-ink-primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gf-ink-primary);
+      background: var(--gf-bg-subtle);
+    }
+
+    .btn-compact {
+      padding: 7px 12px;
+      font-size: 10.5px;
+    }
+
+    /* Section Architecture */
+    .exhibition-section {
+      padding-block: clamp(4rem, 8vw, 7.5rem);
+      border-bottom: 1px solid var(--gf-border-hairline);
+      scroll-margin-top: 64px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gf-accent-primary);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: var(--gf-text-h1);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .section-lead {
+      font-size: var(--gf-text-lead);
+      color: var(--gf-ink-secondary);
+      line-height: 1.55;
+      max-width: 52ch;
+    }
+
+    /* =====================================================================
+       01. HERO — DIRECTOR'S STATEMENT + LIVE SCULPTURE PLINTH
+       ===================================================================== */
+    .hero-section {
+      padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(3.5rem, 6vw, 5.5rem);
+      border-bottom: 1px solid var(--gf-border-hairline);
+    }
+
+    .hero-copy {
+      grid-column: span 12;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .hero-stage-wrap {
+      grid-column: span 12;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-copy { grid-column: span 7; padding-right: 24px; }
+      .hero-stage-wrap { grid-column: span 5; }
+    }
+
+    .hero-headline {
+      font-size: var(--gf-text-display);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.038em;
+    }
+
+    .hero-headline .italic-accent {
+      font-family: var(--gf-font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--gf-accent-editorial);
+    }
+
+    .hero-aphorism {
+      font-size: var(--gf-text-lead);
+      color: var(--gf-ink-secondary);
+      max-width: 48ch;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Sculpture Plinth */
+    .sculpture-plinth {
       position: relative;
       width: 100%;
-      height: 300px;
-      margin-top: 40px;
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 12px;
-      background: #1a1f18;
+      height: 340px;
+      border: 1px solid var(--gf-border-hairline);
+      border-radius: var(--gf-radius-sharp);
+      background: var(--gf-bg-surface);
       overflow: hidden;
     }
-    @media (min-width: 640px) { .canvas-stage { height: 400px; } }
-    @media (min-width: 1024px) { .canvas-stage { height: 100%; min-height: 500px; } }
-    canvas { display: block; width: 100%; height: 100%; }
 
-    /* Gallery */
-    #work { scroll-margin-top: 100px; }
-    .gallery {
+    @media (min-width: 1024px) {
+      .sculpture-plinth { height: 100%; min-height: 440px; }
+    }
+
+    .sculpture-plinth canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .plinth-hud-top,
+    .plinth-hud-bottom {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--gf-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .plinth-hud-top {
+      top: 12px;
+      color: var(--gf-ink-muted);
+    }
+
+    .plinth-hud-bottom {
+      bottom: 12px;
+      color: var(--gf-ink-muted);
+    }
+
+    .plinth-hud-bottom button {
+      pointer-events: auto;
+      padding: 5px 10px;
+      border: 1px solid var(--gf-border-hairline);
+      border-radius: var(--gf-radius-sharp);
+      background: color-mix(in srgb, var(--gf-bg-surface) 88%, transparent);
+      color: var(--gf-ink-primary);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .plinth-hud-bottom button:hover {
+      border-color: var(--gf-accent-primary);
+      color: var(--gf-accent-primary);
+    }
+
+    /* Hero Metadata Rail */
+    .hero-rail {
+      margin-top: clamp(2.5rem, 5vw, 4.5rem);
+      padding-top: 18px;
+      border-top: 1px solid var(--gf-border-hairline);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gf-ink-muted);
+    }
+
+    @media (min-width: 768px) {
+      .hero-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .hero-rail strong {
+      display: block;
+      font-weight: 500;
+      color: var(--gf-ink-primary);
+      margin-top: 3px;
+    }
+
+    /* =====================================================================
+       02. EXHIBITION I — FILM & HANDMADE MOTION GALLERY
+       ===================================================================== */
+    .section-head-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      border: 1px solid var(--gf-border-hairline);
+      border-radius: var(--gf-radius-sharp);
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gf-ink-secondary);
+      transition: all 0.22s var(--gf-ease-architectural);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--gf-ink-primary);
+      color: var(--gf-ink-primary);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--gf-ink-primary);
+      color: var(--gf-bg-canvas);
+      border-color: var(--gf-ink-primary);
+    }
+
+    .film-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 40px;
-      margin-top: 50px;
+      gap: clamp(1.75rem, 3vw, 2.5rem);
     }
-    @media (min-width: 768px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
-    .gallery-item { position: relative; cursor: pointer; }
-    .gallery-item.code-project { grid-column: span 1; }
-    @media (min-width: 768px) { .gallery-item.code-project { grid-column: span 2; } }
-    .card-visual {
+
+    @media (min-width: 768px) {
+      .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .film-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--gf-border-hairline);
+      background: var(--gf-bg-surface);
+      border-radius: var(--gf-radius-sharp);
+      padding: 18px;
+      cursor: pointer;
+      transition:
+        border-color 0.3s var(--gf-ease-architectural),
+        transform 0.38s var(--gf-ease-architectural);
+    }
+
+    .film-card:hover,
+    .film-card:focus-visible {
+      border-color: var(--gf-ink-primary);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .film-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--gf-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gf-ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .film-card-head .study-num {
+      color: var(--gf-accent-primary);
+      font-weight: 600;
+    }
+
+    .film-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      background: #1a1f18;
-      transition: border-color 0.3s;
+      background: #0A0A0B;
+      border: 1px solid var(--gf-border-hairline);
     }
-    .gallery-item:hover .card-visual { border-color: rgba(180, 162, 131, 0.5); }
-    .card-visual img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.5s, transform 0.5s; will-change: transform; }
-    .gallery-item:hover .card-visual img { opacity: 1; transform: scale(1.05); }
-    @media (prefers-reduced-motion: reduce) { .card-visual img { transform: none !important; } }
-    .card-overlay {
+
+    .film-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.45) contrast(1.06);
+      transform: scale(1.02);
+      transition:
+        filter 0.65s var(--gf-ease-architectural),
+        transform 0.75s var(--gf-ease-architectural);
+    }
+
+    .film-card:hover .film-frame img,
+    .film-card:focus-visible .film-frame img {
+      filter: grayscale(0) contrast(1.02);
+      transform: scale(1.06);
+    }
+
+    /* Subtle Cinema Letterbox Bars that retract on hover */
+    .film-frame::before,
+    .film-frame::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 50%, rgba(0,0,0,0.6) 100%);
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: #0A0A0B;
+      z-index: 2;
+      transition: height 0.45s var(--gf-ease-cinema);
       pointer-events: none;
     }
-    .play-button {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 56px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255,255,255,0.5);
-      border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(8px);
-      font-size: 18px;
-      color: white;
-      transition: all 0.3s;
-      pointer-events: auto;
+    .film-frame::before { top: 0; }
+    .film-frame::after { bottom: 0; }
+    .film-card:hover .film-frame::before,
+    .film-card:hover .film-frame::after {
+      height: 0px;
     }
-    .gallery-item:hover .play-button { transform: translate(-50%, -50%) scale(1.1); border-color: #b4a283; background: rgba(180, 162, 131, 0.15); color: #b4a283; }
-    .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #b4a283; }
-    .card-title {
-      font-size: 18px;
-      font-weight: 500;
-      margin-top: 20px;
-      color: #d4d1c4;
-      transition: color 0.2s;
-    }
-    .gallery-item:hover .card-title { color: #b4a283; }
-    .card-meta { font-size: 12px; text-transform: uppercase; color: #8b8b7d; margin-top: 12px; }
 
-    /* Code project card special styling */
-    .code-visual {
-      background: linear-gradient(135deg, #2d2a22 0%, #1a1f18 50%, #20251e 100%);
+    .screen-pill {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 3;
+      padding: 7px 12px;
+      background: rgba(10, 10, 11, 0.9);
+      color: #F2F1EC;
+      border: 1px solid rgba(242, 241, 236, 0.22);
+      font-family: var(--gf-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .film-card:hover .screen-pill {
+      background: var(--gf-accent-primary);
+      color: var(--gf-accent-primary-ink);
+      border-color: var(--gf-accent-primary);
+    }
+
+    .film-card-body {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .film-card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .film-title {
+      font-family: var(--gf-font-serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+      line-height: 1.12;
+      font-weight: 400;
+    }
+
+    .film-caption {
+      font-size: 14px;
+      color: var(--gf-ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Progressive Reveal Fallback */
+    .reveal-plate {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s var(--gf-ease-architectural), transform 0.7s var(--gf-ease-architectural);
+    }
+
+    .reveal-plate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @supports (animation-timeline: view()) {
+      .reveal-plate {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* =====================================================================
+       03. EXHIBITION II — OBSIDIAN AI VIBE CODING LAB (PERMANENT DARK ROOM)
+       ===================================================================== */
+    .obsidian-band {
+      background: #0A0A0B;
+      color: #F2F1EC;
+      border-bottom: 1px solid #26282C;
+      padding-block: clamp(4.5rem, 8vw, 7.5rem);
+      scroll-margin-top: 64px;
+    }
+
+    .obsidian-band .section-eyebrow {
+      color: #C8F135;
+    }
+
+    .obsidian-band .section-lead {
+      color: #A4A6AA;
+    }
+
+    .lab-card {
+      background: #141517;
+      border: 1px solid #26282C;
+      border-radius: var(--gf-radius-sharp);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 40px;
+      gap: 24px;
+      transition: border-color 0.3s var(--gf-ease-architectural), transform 0.35s var(--gf-ease-architectural);
     }
-    @media (min-width: 768px) {
-      .gallery-item.code-project { display: grid; grid-template-columns: 1fr 1fr; }
-      .code-visual { grid-column: 1; aspect-ratio: auto; }
+
+    .lab-card:hover {
+      border-color: #C8F135;
+      transform: translateY(-3px);
     }
-    .code-visual .accent-char { font-size: 48px; font-family: monospace; color: #b4a283; opacity: 0.7; }
-    .code-detail {
-      padding: 40px;
+
+    .lab-card-primary { grid-column: span 12; }
+    .lab-card-secondary { grid-column: span 12; }
+
+    @media (min-width: 960px) {
+      .lab-card-primary { grid-column: span 7; }
+      .lab-card-secondary { grid-column: span 5; }
+    }
+
+    .lab-terminal {
+      background: #0A0A0B;
+      border: 1px solid #26282C;
+      padding: 16px;
+      font-family: var(--gf-font-mono);
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: #A4A6AA;
+    }
+
+    .lab-terminal .lime { color: #C8F135; }
+    .lab-terminal .rec { color: #E84C38; }
+
+    .lab-tags {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    @media (min-width: 768px) { .code-detail { grid-column: 2; } }
-    .code-detail h3 { font-size: 28px; font-weight: 500; }
-    .code-detail p { margin-top: 16px; color: #a8a89a; font-size: 14px; }
-    .code-detail .button { margin-top: 24px; align-self: flex-start; }
 
-    /* About Section */
-    .about-grid {
+    .lab-tag {
+      padding: 4px 9px;
+      border: 1px solid #26282C;
+      font-family: var(--gf-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A4A6AA;
+    }
+
+    .btn-lime {
+      background: #C8F135;
+      color: #0A0A0B;
+      border: 1px solid #C8F135;
+      font-weight: 600;
+    }
+
+    .btn-lime:hover {
+      background: #D7FA5C;
+    }
+
+    .btn-obsidian-outline {
+      border: 1px solid #35383E;
+      color: #F2F1EC;
+    }
+
+    .btn-obsidian-outline:hover {
+      border-color: #C8F135;
+      color: #C8F135;
+    }
+
+    /* =====================================================================
+       04. ARCHIVE INDEX — RULED SWISS LEDGER + CURSOR PREVIEW PORTAL
+       ===================================================================== */
+    .archive-ledger {
+      border-top: 1px solid var(--gf-border-hairline);
+    }
+
+    .archive-row {
       display: grid;
-      gap: 40px;
-      margin-top: 50px;
+      grid-template-columns: 44px 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 6px;
+      border-bottom: 1px solid var(--gf-border-hairline);
+      cursor: pointer;
+      transition:
+        padding-left 0.28s var(--gf-ease-architectural),
+        background-color 0.22s ease;
     }
-    @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1.2fr; } }
-    .about-left h2 {
-      font-size: 36px;
-      line-height: 1.2;
-      margin-bottom: 30px;
-      font-weight: 500;
-    }
-    @media (min-width: 640px) { .about-left h2 { font-size: 44px; } }
-    .about-left p { margin-bottom: 20px; color: #a8a89a; }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-    .tag { padding: 10px 16px; border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; font-size: 12px; color: #a8a89a; }
-    .approach-item {
-      border-top: 1px solid rgba(255,255,255,0.2);
-      padding: 24px 0;
-    }
-    .approach-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.2); }
-    .approach-num { font-size: 12px; color: #b4a283; font-weight: 600; margin-bottom: 8px; font-family: monospace; }
-    .approach-item h3 { font-size: 18px; font-weight: 500; margin-bottom: 12px; }
-    .approach-item p { font-size: 14px; color: #a8a89a; line-height: 1.7; }
 
-    /* CTA Section */
-    .cta-section {
-      background: #b4a283;
-      color: #10120f;
-      border-radius: 24px;
-      padding: 60px 40px;
-      text-align: center;
+    @media (min-width: 768px) {
+      .archive-row {
+        grid-template-columns: 56px 1.4fr 1fr 90px 40px;
+      }
     }
-    @media (min-width: 1024px) {
-      .cta-section { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items: end; text-align: left; }
+
+    .archive-row:hover,
+    .archive-row:focus-visible {
+      padding-left: 16px;
+      background-color: var(--gf-bg-subtle);
+      outline: none;
     }
-    .cta-section h2 {
-      font-size: 36px;
-      line-height: 1.2;
+
+    .archive-num {
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      color: var(--gf-accent-primary);
+    }
+
+    .archive-name {
+      font-size: 16px;
       font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .archive-medium {
+      display: none;
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gf-ink-muted);
+    }
+
+    .archive-year {
+      display: none;
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      color: var(--gf-ink-muted);
+      text-align: right;
+    }
+
+    @media (min-width: 768px) {
+      .archive-medium,
+      .archive-year { display: block; }
+    }
+
+    .archive-arrow {
+      font-family: var(--gf-font-mono);
+      font-size: 13px;
+      color: var(--gf-ink-muted);
+      text-align: right;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .archive-row:hover .archive-arrow {
+      color: var(--gf-accent-primary);
+      transform: translate(2px, -2px);
+    }
+
+    /* Floating Cursor-Anchored Preview Portal */
+    .cursor-portal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 268px;
+      pointer-events: none;
+      z-index: 60;
+      background: var(--gf-bg-surface);
+      border: 1px solid var(--gf-border-strong);
+      border-radius: var(--gf-radius-sharp);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.92);
+      transition: opacity 0.22s var(--gf-ease-architectural), transform 0.22s var(--gf-ease-architectural);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+    }
+
+    .cursor-portal.visible {
+      opacity: 1;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+    }
+
+    .cursor-portal-media {
+      width: 100%;
+      height: 146px;
+      background: #0A0A0B;
+      overflow: hidden;
+    }
+
+    .cursor-portal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cursor-portal-meta {
+      padding: 10px 12px;
+      font-family: var(--gf-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gf-ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-portal { display: none !important; }
+    }
+
+    /* =====================================================================
+       05. BIO & APPROACH — METHOD IN THE MADNESS
+       ===================================================================== */
+    .bio-left { grid-column: span 12; }
+    .bio-right { grid-column: span 12; }
+
+    @media (min-width: 1024px) {
+      .bio-left { grid-column: span 5; padding-right: 28px; }
+      .bio-right { grid-column: span 7; }
+    }
+
+    .bio-pullquote {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-left: 2px solid var(--gf-accent-primary);
+      background: var(--gf-bg-subtle);
+      font-size: 14.5px;
+      color: var(--gf-ink-secondary);
+      line-height: 1.65;
+    }
+
+    .principle-row {
+      padding-block: 24px;
+      border-top: 1px solid var(--gf-border-hairline);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+    }
+
+    .principle-row:last-child {
+      border-bottom: 1px solid var(--gf-border-hairline);
+    }
+
+    .principle-num {
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      color: var(--gf-accent-primary);
+      padding-top: 4px;
+    }
+
+    .principle-row h3 {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .principle-row p {
+      font-size: 14.5px;
+      color: var(--gf-ink-secondary);
+      max-width: 54ch;
+    }
+
+    /* =====================================================================
+       06. COLOPHON FOOTER
+       ===================================================================== */
+    .site-footer {
+      padding-block: 48px 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gf-border-hairline);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gf-ink-secondary);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--gf-accent-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gf-ink-muted);
+    }
+
+    /* =====================================================================
+       DIALOGS — OBSIDIAN CINEMA SCREENING ROOM & IDEA LAB
+       ===================================================================== */
+    dialog.gf-cinema-modal {
+      margin: auto;
+      width: min(940px, calc(100vw - 24px));
+      max-height: calc(100vh - 28px);
+      overflow-y: auto;
+      background: #0A0A0B;
+      color: #F2F1EC;
+      border: 1px solid #26282C;
+      border-radius: var(--gf-radius-sharp);
+      padding: 0;
+    }
+
+    dialog.gf-cinema-modal::backdrop {
+      background: rgba(5, 5, 6, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal-bar {
+      padding: 18px 22px;
+      border-bottom: 1px solid #26282C;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      background: #0A0A0B;
+      z-index: 5;
+    }
+
+    .modal-close {
+      padding: 6px 12px;
+      border: 1px solid #26282C;
+      border-radius: var(--gf-radius-sharp);
+      font-family: var(--gf-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A4A6AA;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      border-color: #C8F135;
+      color: #C8F135;
+    }
+
+    .modal-body {
+      padding: 24px 22px 28px;
+    }
+
+    .cinema-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050506;
+      border: 1px solid #26282C;
+      overflow: hidden;
       margin-bottom: 20px;
     }
-    @media (min-width: 640px) { .cta-section h2 { font-size: 48px; } }
-    .cta-section em { font-style: italic; font-family: Georgia, serif; }
-    .cta-section p { max-width: 400px; margin: 16px 0 0; font-size: 14px; opacity: 0.8; }
-    .cta-section .button { background: #10120f; color: #b4a283; margin-top: 24px; }
-    .cta-section .button:hover { background: #2a2926; }
-    @media (min-width: 1024px) { .cta-section .button { justify-self: start; } }
 
-    /* Footer */
-    footer {
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 40px 20px 20px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      color: #8b8b7d;
-      font-size: 13px;
+    .cinema-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
-    footer a { color: #b4a283; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .footer-main { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 40px; flex-wrap: wrap; }
-    .footer-brand { font-size: 20px; font-weight: 700; color: #d4d1c4; margin-bottom: 8px; }
-    .footer-note { font-size: 12px; margin-top: 8px; }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-    .footer-bottom { display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; flex-wrap: wrap; gap: 20px; }
 
-    /* Dialogs */
-    dialog {
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 16px;
-      background: #161914;
-      color: #d4d1c4;
-      padding: 0;
-      width: 90vw;
-      max-width: 800px;
-      max-height: 90vh;
-      overflow-y: auto;
+    /* Lab Form Inputs */
+    .lab-field label {
+      display: block;
+      font-family: var(--gf-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #A4A6AA;
+      margin-bottom: 8px;
     }
-    dialog::backdrop { background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); }
-    dialog h2 { font-size: 24px; font-weight: 500; margin-bottom: 16px; }
-    dialog p { color: #a8a89a; line-height: 1.8; }
-    .dialog-header { padding: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
-    .dialog-content { padding: 30px 24px; }
-    .dialog-close { background: none; border: 1px solid rgba(255,255,255,0.2); color: #d4d1c4; padding: 8px 12px; border-radius: 8px; font-size: 18px; cursor: pointer; transition: border-color 0.2s; }
-    .dialog-close:hover { border-color: #b4a283; color: #b4a283; }
 
-    /* Utility classes */
-    .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; background: #b4a283; z-index: 100; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+    .lab-field textarea,
+    .lab-field select {
+      width: 100%;
+      background: #141517;
+      border: 1px solid #26282C;
+      border-radius: var(--gf-radius-sharp);
+      color: #F2F1EC;
+      padding: 12px 14px;
+      font-family: var(--gf-font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .lab-field textarea:focus,
+    .lab-field select:focus {
+      outline: 1px solid #C8F135;
+      border-color: #C8F135;
+    }
+
+    .seed-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block: 14px 18px;
+    }
+
+    .seed-btn {
+      padding: 6px 11px;
+      border: 1px solid #26282C;
+      border-radius: var(--gf-radius-sharp);
+      font-family: var(--gf-font-mono);
+      font-size: 10.5px;
+      color: #A4A6AA;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .seed-btn:hover {
+      border-color: #C8F135;
+      color: #C8F135;
+    }
+
+    .lab-output-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .lab-output-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .lab-result-card {
+      background: #141517;
+      border: 1px solid #26282C;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
-  <a href="#work" class="sr-only" tabindex="1">Skip to work</a>
+  <a href="#film" class="sr-only">Skip to exhibition</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <div class="scroll-progress"></div>
+  <!-- Cursor-Anchored Preview Portal for Archive Index -->
+  <aside id="cursor-portal" class="cursor-portal" aria-hidden="true">
+    <div class="cursor-portal-media" id="portal-media"></div>
+    <div class="cursor-portal-meta">
+      <span id="portal-tag">STUDY</span>
+      <span id="portal-action" style="color: var(--gf-accent-primary);">SCREEN ↗</span>
+    </div>
+  </aside>
 
-  <header>
-    <nav>
-      <div class="logo">guy fraser<span>.</span></div>
-      <div style="display: flex; gap: 20px; align-items: center;">
-        <a href="#work">Work</a>
-        <a href="#about" style="display: none;" class="about-link">Approach</a>
-        <button class="cta" data-open-lab>Idea lab ↗</button>
+  <!-- Architectural Masthead -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="wordmark" aria-label="Guy Fraser home">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>GUY FRASER</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#film">01 Film</a>
+        <a href="#lab">02 AI Lab</a>
+        <a href="#archive">03 Archive</a>
+        <a href="#bio">04 Bio</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-compact" data-open-lab>Idea Lab ↗</button>
+        <button type="button" id="theme-toggle" class="btn btn-accent btn-compact" aria-label="Switch between Daylight Gallery and Obsidian Lab modes">
+          ● Obsidian
+        </button>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <p style="color: #b4a283; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">
-        <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #b4a283; margin-right: 8px;"></span>
-        Independent mind. Infinite experiments.
-      </p>
-
-      <div style="display: grid; gap: 60px; align-items: center;">
-        <div style="grid-column: 1;">
-          <h1>
-            Playing with<br>
-            time <em style="color: #8b8b7d;">&</em><br>
-            <span class="accent">possibility.</span>
-          </h1>
-          <p>
-            I'm Guy. I make moving images, build unlikely machines, and turn
-            <span style="color: #d4d1c4;">"what if?"</span>
-            into things you can watch, play, and explore.
-          </p>
-          <div class="cta-group">
-            <a href="#work" class="button primary">Explore the work ↓</a>
-            <button class="button secondary" data-open-lab>Let's make something strange ↗</button>
-          </div>
-        </div>
-
-        <div class="canvas-stage">
-          <canvas id="sculpture" role="img" aria-label="Animated 3D wireframe sculpture, shaped by time and pointer movement."></canvas>
-          <div style="position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;">
-            <div style="font-family: monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: #8b8b7d;">
-              <div style="color: #b4a283;">Live study / 001</div>
-              <div>Time is a material.</div>
+    <!-- 01. DIRECTOR'S STATEMENT HERO -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="grid-12">
+          <div class="hero-copy">
+            <div>
+              <span class="section-eyebrow" id="mode-eyebrow">EXHIBITION 2026 · DAYLIGHT GALLERY</span>
+              <h1 class="hero-headline">
+                Playing with time, code, and the <span class="italic-accent">quiet architecture</span> of possibility.
+              </h1>
             </div>
-            <button id="motion-toggle" type="button" style="pointer-events: auto; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; background: rgba(0,0,0,0.3); padding: 8px 12px; font-family: monospace; font-size: 10px; color: #a8a89a; cursor: pointer; transition: border-color 0.2s; backdrop-filter: blur(4px);">Pause motion Ⅱ</button>
+
+            <p class="hero-aphorism">
+              Handmade LEGO &amp; VCR camera rigs, slitscan time studies, and AI vibe-coded instruments — assembled slowly, edited ruthlessly.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#film" class="btn btn-primary magnetic">Enter Exhibition ↓</a>
+              <button type="button" class="btn btn-outline magnetic" data-open-lab>Open the What-If Machine ↗</button>
+            </div>
           </div>
+
+          <div class="hero-stage-wrap">
+            <div class="sculpture-plinth" id="sculpture-stage">
+              <div class="plinth-hud-top">
+                <span style="color: var(--gf-accent-primary);">LIVE STUDY / 001</span>
+                <span id="sculpture-coords">X:000 Y:000</span>
+              </div>
+              <canvas id="sculpture" role="img" aria-label="Interactive 3D wireframe time sculpture shaped by pointer movement."></canvas>
+              <div class="plinth-hud-bottom">
+                <span>TIME IS A MATERIAL.</span>
+                <button id="motion-toggle" type="button" aria-pressed="false">Pause Motion Ⅱ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-rail">
+          <div>Curator<span><strong>Guy Fraser</strong></span></div>
+          <div>Foreground<span><strong>Film &amp; AI Vibe Coding</strong></span></div>
+          <div>Index<span><strong><span id="hero-work-count">07</span> Works &amp; Counting</strong></span></div>
+          <div>Coordinates<span><strong>36.8485° S · Auckland / World</strong></span></div>
         </div>
       </div>
     </section>
 
-    <section id="work">
-      <div style="margin-bottom: 40px;">
-        <p style="color: #b4a283; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;">01 / Out of my head. Into the world.</p>
-        <h2 style="font-size: 36px; font-weight: 500; margin-bottom: 20px;">Selected work<span style="color: #b4a283;">.</span></h2>
-        <p style="max-width: 500px; color: #a8a89a; font-size: 14px;">From LEGO-powered camera moves to AI-powered rabbit holes. Curiosity is the through line.</p>
-      </div>
+    <!-- 02. EXHIBITION I — FILM & HANDMADE MOTION -->
+    <section id="film" class="exhibition-section">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">01 / EXHIBITION ROOM — MOVING IMAGES</span>
+            <h2 class="section-title">Film &amp; <span class="font-serif" style="font-style: italic;">Time Studies</span></h2>
+            <p class="section-lead" style="margin-top: 12px;">
+              Six visual studies built from salvaged VCR mechanisms, LEGO Technic rigs, and slitscan frame slicing. Select any plate to enter the dark screening room.
+            </p>
+          </div>
 
-      <div class="gallery" id="gallery"></div>
-
-      <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; font-family: monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #8b8b7d;">
-        <span>Always a work in progress.</span>
-        <span id="collection-count">07 experiments & counting ↗</span>
-      </div>
-    </section>
-
-    <section id="about" style="background: #161914;">
-      <div class="about-grid">
-        <div class="about-left">
-          <p style="color: #b4a283; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">02 / The method in the madness</p>
-          <h2>
-            A little analogue.<br>
-            A little artificial.<br>
-            <span class="accent" style="font-family: Georgia, serif;">Entirely curious.</span>
-          </h2>
-          <p style="margin-top: 20px;">
-            A camera rig made from LEGO Technic and VCR parts. A slice of video that bends time.
-            A Bigfoot game built by following an idea into code.
-            Different tools, same instinct: <span style="color: #d4d1c4;">make something, see what happens, go further.</span>
-          </p>
-          <div class="tags">
-            <div class="tag">Video & motion</div>
-            <div class="tag">Creative prototyping</div>
-            <div class="tag">AI workshopping</div>
-            <div class="tag">Ideas generation</div>
+          <div class="filter-strip" role="group" aria-label="Filter film studies">
+            <button type="button" class="filter-chip" data-film-filter="all" aria-pressed="true">All Studies (06)</button>
+            <button type="button" class="filter-chip" data-film-filter="motion" aria-pressed="false">Handmade Rigs (03)</button>
+            <button type="button" class="filter-chip" data-film-filter="slitscan" aria-pressed="false">Slitscan (03)</button>
           </div>
         </div>
 
-        <div>
-          <div class="approach-item">
-            <div class="approach-num">01</div>
-            <h3>Find a different angle.</h3>
-            <p>Move the camera. Rearrange time. Look at the familiar until it becomes unfamiliar.</p>
+        <div id="film-gallery" class="film-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03. EXHIBITION II — AI VIBE CODING LAB (OBSIDIAN SHOWCASE) -->
+    <section id="lab" class="obsidian-band">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">02 / OBSIDIAN LAB — AI VIBE CODING</span>
+            <h2 class="section-title" style="color: #F2F1EC;">Playable <span class="font-serif" style="font-style: italic; color: #D4A359;">Machines</span> &amp; Prompts</h2>
+            <p class="section-lead" style="margin-top: 12px;">
+              Small software instruments dreamed up on rainy Sundays and shipped before Monday — following strange ideas straight into live browser code.
+            </p>
           </div>
-          <div class="approach-item">
-            <div class="approach-num">02</div>
-            <h3>Build to think.</h3>
-            <p>A rough prototype can ask a better question than a perfect slide deck.</p>
-          </div>
-          <div class="approach-item">
-            <div class="approach-num">03</div>
-            <h3>Keep the happy accidents.</h3>
-            <p>The unexpected result isn't always a mistake. Sometimes it's the whole idea.</p>
-          </div>
+          <span class="font-mono" style="font-size: 11px; letter-spacing: 0.1em; color: #7A7D82; text-transform: uppercase;">
+            ● LAB TELEMETRY · 60FPS · ZERO BLOAT
+          </span>
+        </div>
+
+        <div class="grid-12">
+          <!-- Featured Vibe-Coded Project: Bigfoot Arcade Runner -->
+          <article class="lab-card lab-card-primary">
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;" class="font-mono">
+                <span style="font-size: 11px; letter-spacing: 0.1em; color: #C8F135;">INSTRUMENT 01 · PLAYABLE EXPERIMENT</span>
+                <span style="font-size: 11px; color: #7A7D82;">LIVE IN BROWSER</span>
+              </div>
+
+              <h3 style="font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.025em;">
+                Bigfoot Arcade Runner
+              </h3>
+
+              <p style="color: #A4A6AA; font-size: 15px; max-width: 56ch;">
+                An unapologetically playful arcade runner born from pure vibe coding — proof that following an absurd premise all the way into playable code beats writing a slide deck about it.
+              </p>
+
+              <div class="lab-terminal" aria-hidden="true">
+                <div><span class="rec">● REC</span> &nbsp;repo: frasay/bigfoot-arcade</div>
+                <div>&gt; build.ethos: "follow a strange idea until someone can press Spacebar"</div>
+                <div><span class="lime">&gt; status: PLAYABLE · INSTANT LAUNCH</span></div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid #26282C;">
+              <div class="lab-tags">
+                <span class="lab-tag">Vibe Coding</span>
+                <span class="lab-tag">Arcade Game</span>
+                <span class="lab-tag">Canvas</span>
+              </div>
+              <a href="https://frasay.github.io/bigfoot-arcade/" target="_blank" rel="noopener noreferrer" class="btn btn-lime magnetic">
+                Play Bigfoot Runner ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Featured Interactive Tool: The What-If Machine -->
+          <article class="lab-card lab-card-secondary">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;" class="font-mono">
+                <span style="font-size: 11px; letter-spacing: 0.1em; color: #D4A359;">INSTRUMENT 02 · IDEA LAB</span>
+                <span style="font-size: 11px; color: #7A7D82;">INTERACTIVE</span>
+              </div>
+
+              <h3 class="font-serif" style="font-size: clamp(1.75rem, 2.8vw, 2.35rem); font-style: italic; line-height: 1.08;">
+                The What-If Machine
+              </h3>
+
+              <p style="color: #A4A6AA; font-size: 14.5px;">
+                Got a half-baked premise, a mood, or an unlikely collision? Feed it a spark and get three sharp director's angles — one film study, one vibe-coded toy, one live experiment.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid #26282C;">
+              <span class="font-mono" style="font-size: 10.5px; color: #7A7D82;">CLIENT-SIDE ENGINE · INSTANT</span>
+              <button type="button" class="btn btn-obsidian-outline magnetic" data-open-lab>
+                Launch Idea Lab ↗
+              </button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="cta-section">
-      <div>
-        <p style="color: #b4a283; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;">03 / A small invitation to a big what-if</p>
-        <h2>Got a wonderfully<br><em style="font-family: Georgia, serif;">unfinished idea?</em></h2>
-        <p>Give the idea lab a spark. Get three unexpected directions to explore — a little taste of creative AI workshopping.</p>
+    <!-- 04. THE ARCHIVE INDEX (WEB, FILM & WRITING LEDGER) -->
+    <section id="archive" class="exhibition-section">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="section-eyebrow">03 / THE ARCHIVE INDEX — COMPLETE CATALOGUE</span>
+            <h2 class="section-title">Film, Web &amp; <span class="font-serif" style="font-style: italic;">Selected Notes</span></h2>
+          </div>
+          <span class="font-mono" style="font-size: 11px; letter-spacing: 0.09em; color: var(--gf-ink-muted); text-transform: uppercase;">
+            HOVER ANY ROW FOR PREVIEW PORTAL
+          </span>
+        </div>
+
+        <div id="archive-ledger" class="archive-ledger"></div>
       </div>
-      <button class="button" data-open-lab style="background: #10120f; color: #b4a283; justify-self: start; margin-top: 24px;">Enter the idea lab ↗</button>
+    </section>
+
+    <!-- 05. APPROACH & BIO -->
+    <section id="bio" class="exhibition-section">
+      <div class="container">
+        <div class="grid-12">
+          <div class="bio-left">
+            <span class="section-eyebrow">04 / BIO &amp; METHOD</span>
+            <h2 class="section-title">
+              A little analogue.<br />
+              A little artificial.<br />
+              <span class="font-serif" style="font-style: italic; color: var(--gf-accent-editorial);">Entirely curious.</span>
+            </h2>
+
+            <p style="margin-top: 22px; color: var(--gf-ink-secondary); font-size: 15px;">
+              A camera rig wired out of LEGO Technic and salvaged VCR gears. A slice of video that rearranges time. A Bigfoot arcade game built by following a late-night thought into code. Different mediums, same instinct: make something, watch what breaks, follow the spark.
+            </p>
+
+            <blockquote class="bio-pullquote">
+              I'm Guy Fraser — daydreamer, film obsessive, and builder of small strange web instruments. By day, I help organisations untangle digital complexity and use AI like adults; otherwise I'm making things, watching cinema, travelling somewhere new, or out late with mates.
+            </blockquote>
+          </div>
+
+          <div class="bio-right">
+            <div class="principle-row">
+              <div class="principle-num">01</div>
+              <div>
+                <h3>Find a different angle.</h3>
+                <p>Move the camera. Slice time vertically instead of horizontally. Look at the ordinary until it stops behaving like you expect.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <div class="principle-num">02</div>
+              <div>
+                <h3>Build to think.</h3>
+                <p>A rough working prototype asks a sharper question than forty immaculate slides. Code and lenses are both ways of thinking aloud.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <div class="principle-num">03</div>
+              <div>
+                <h3>Keep the happy accidents.</h3>
+                <p>The unexpected drift in a homemade rig or a sideways AI output isn't always a flaw — half the time, it's the whole piece.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-main">
-      <div>
-        <div class="footer-brand">guy fraser<span style="color: #b4a283;">.</span></div>
-        <div class="footer-note">Made of curiosity. Best viewed with an open mind.</div>
+  <!-- 06. COLOPHON & SISTER-BRAND FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="wordmark" style="margin-bottom: 8px;">
+            <span class="wordmark-dot" aria-hidden="true"></span>
+            <span>GUY FRASER</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--gf-ink-secondary); max-width: 42ch;">
+            An independent screening room and software playground. Always a work in progress.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#film">Film</a>
+          <a href="https://frasay.github.io/bigfoot-arcade/" target="_blank" rel="noopener noreferrer">Play Bigfoot ↗</a>
+          <button type="button" data-open-lab>Idea Lab ↗</button>
+          <a href="#">Top ↑</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://frasay.github.io/bigfoot-arcade/" target="_blank" rel="noopener noreferrer">Play Bigfoot ↗</a>
-        <button data-open-lab style="background: none; border: none; color: #b4a283; cursor: pointer; text-decoration: none;">Make an idea ↗</button>
-        <a href="#">Back to top ↑</a>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Guy Fraser · Experiment Continuously</span>
+        <span>Part of the Guy Fraser Index · Sister Publication: <a href="https://aucklandia.com" target="_blank" rel="noopener noreferrer" style="color: var(--gf-ink-primary); text-decoration: underline; text-underline-offset: 3px;">Aucklandia</a></span>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Guy Fraser / Experiment continuously</span>
     </div>
   </footer>
 
-  <!-- Project Modal -->
-  <dialog id="project-dialog">
-    <div class="dialog-header">
-      <div>
-        <p id="project-type" style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #b4a283; margin-bottom: 8px;"></p>
-        <h2 id="project-title"></h2>
+  <!-- OBSIDIAN CINEMA SCREENING ROOM MODAL -->
+  <dialog id="project-dialog" class="gf-cinema-modal" closedby="any" aria-labelledby="project-title">
+    <div class="modal-bar">
+      <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+        <span class="font-mono" style="font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; background: #E84C38; color: #FFFFFF; text-transform: uppercase;">● SCREENING</span>
+        <span id="project-type" class="font-mono" style="font-size: 10.5px; letter-spacing: 0.08em; color: #A4A6AA; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
       </div>
-      <button class="dialog-close" data-close-dialog>✕</button>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close screening room">ESC / Close ✕</button>
     </div>
-    <div class="dialog-content">
-      <div id="project-body" style="margin-bottom: 24px;"></div>
-      <p id="project-description" style="margin-bottom: 24px;"></p>
-      <a id="project-link" target="_blank" rel="noopener noreferrer" class="button primary">Watch on YouTube ↗</a>
+
+    <div class="modal-body">
+      <div class="cinema-stage" id="project-stage"></div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+        <div style="max-width: 60ch;">
+          <h2 id="project-title" class="font-serif" style="font-size: clamp(1.6rem, 3vw, 2.3rem); font-style: italic; line-height: 1.1; margin-bottom: 10px;"></h2>
+          <p id="project-description" style="color: #A4A6AA; font-size: 14.5px; line-height: 1.65;"></p>
+        </div>
+
+        <a id="project-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-lime">
+          Watch on YouTube ↗
+        </a>
+      </div>
     </div>
   </dialog>
 
-  <!-- Idea Lab Modal -->
-  <dialog id="lab-dialog">
-    <div class="dialog-header">
-      <div>
-        <p style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #b4a283; margin-bottom: 8px;">Human spark. Machine sidekick.</p>
-        <h2>The what-if machine<span style="color: #b4a283;">.</span></h2>
+  <!-- IDEA LAB / WHAT-IF MACHINE MODAL -->
+  <dialog id="lab-dialog" class="gf-cinema-modal" closedby="any" aria-labelledby="lab-title">
+    <div class="modal-bar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="font-mono" style="font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; background: #C8F135; color: #0A0A0B; font-weight: 600; text-transform: uppercase;">AI LAB</span>
+        <span class="font-mono" style="font-size: 10.5px; letter-spacing: 0.08em; color: #A4A6AA; text-transform: uppercase;">HUMAN SPARK · MACHINE SIDEKICK</span>
       </div>
-      <button class="dialog-close" data-close-dialog>✕</button>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close Idea Lab">ESC / Close ✕</button>
     </div>
-    <div class="dialog-content">
-      <p style="margin-bottom: 24px;">Start with a subject, a mood, or a question. Explore three ways it could become a film, an interactive experiment, or a workshop.</p>
+
+    <div class="modal-body">
+      <h2 id="lab-title" class="font-serif" style="font-size: clamp(1.75rem, 3vw, 2.4rem); font-style: italic; line-height: 1.08; margin-bottom: 8px;">
+        The What-If Machine.
+      </h2>
+      <p style="color: #A4A6AA; font-size: 14px; max-width: 60ch; margin-bottom: 20px;">
+        Drop in a subject, a mood, or an unfinished question. Synthesize three unexpected creative treatments — film study, playable web toy, and live prototype.
+      </p>
+
       <form id="lab-form">
-        <div style="margin-bottom: 20px;">
-          <label style="display: block; font-size: 12px; margin-bottom: 8px;">What are you curious about?</label>
-          <textarea id="idea-input" required minlength="8" maxlength="1200" rows="3" placeholder="What if a city could remember everyone who passed through it?" style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); border-radius: 8px; padding: 12px; color: #d4d1c4; font-family: inherit; font-size: 14px; resize: vertical;"></textarea>
+        <div class="lab-field">
+          <label for="idea-input">What are you curious about?</label>
+          <textarea id="idea-input" required minlength="6" maxlength="600" rows="3" placeholder="What if a city could remember everyone who passed through it?"></textarea>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-          <button type="button" data-seed="What if we could film the hidden rhythms of an ordinary street using a handmade camera rig?" style="border: 1px solid rgba(255,255,255,0.15); background: none; color: #a8a89a; padding: 8px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s;">Hidden rhythms</button>
-          <button type="button" data-seed="How could we turn the feeling of getting lost in a forest into a playful browser experiment?" style="border: 1px solid rgba(255,255,255,0.15); background: none; color: #a8a89a; padding: 8px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s;">Digital folklore</button>
-          <button type="button" data-seed="Design a playful AI workshop where a small creative team imagines surprising futures for everyday objects." style="border: 1px solid rgba(255,255,255,0.15); background: none; color: #a8a89a; padding: 8px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s;">Everyday futures</button>
+
+        <div class="seed-row" aria-label="Example prompts">
+          <button type="button" class="seed-btn" data-seed="What if we could film the hidden rhythms of an ordinary street using a handmade camera rig?">Hidden rhythms</button>
+          <button type="button" class="seed-btn" data-seed="How could we turn the feeling of getting lost in a forest into a playful browser experiment?">Digital folklore</button>
+          <button type="button" class="seed-btn" data-seed="Design a playful AI workshop where a small creative team imagines surprising futures for everyday objects.">Everyday futures</button>
         </div>
-        <div style="display: flex; gap: 16px; align-items: flex-end;">
-          <div style="flex: 1;">
-            <label style="display: block; font-size: 12px; margin-bottom: 8px;">Take it towards</label>
-            <select id="idea-medium" style="width: 100%; border: 1px solid rgba(255,255,255,0.2); background: #10120f; padding: 10px; border-radius: 8px; color: #d4d1c4;">
-              <option>Surprise me</option>
-              <option>Experimental video</option>
-              <option>Playable web experiment</option>
-              <option>Creative AI workshop</option>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
+          <div class="lab-field" style="flex: 1; min-width: 220px;">
+            <label for="idea-medium">Tilt the lens toward</label>
+            <select id="idea-medium">
+              <option value="Surprise me">Surprise me</option>
+              <option value="Experimental video">Experimental video</option>
+              <option value="Playable web experiment">Playable web experiment</option>
+              <option value="Creative AI workshop">Creative AI workshop</option>
             </select>
           </div>
-          <button id="generate-ideas" type="submit" class="button primary">Make the leap ↗</button>
+          <button type="submit" class="btn btn-lime">Synthesize 03 Directions ↗</button>
         </div>
-        <p style="font-size: 11px; color: #8b8b7d; margin-top: 12px; line-height: 1.6;">Your prompt is sent to the connected AI service. Please don't include confidential information. This is an idea generator, not a contact form.</p>
       </form>
-      <p id="lab-status" role="status" style="margin-top: 20px; color: #b4a283; font-size: 13px;"></p>
-      <div id="lab-results" style="margin-top: 24px;"></div>
+
+      <div id="lab-status" role="status" class="font-mono" style="margin-top: 16px; font-size: 11px; color: #C8F135; letter-spacing: 0.08em;"></div>
+      <div id="lab-results" class="lab-output-grid"></div>
     </div>
   </dialog>
 
   <script>
-    (function() {
+    (() => {
       'use strict';
 
-      // Project data
-      const PROJECTS = [
+      /* =====================================================================
+         1. CATALOGUE DATA (All 6 existing YouTube embeds + Bigfoot preserved)
+         ===================================================================== */
+      const FILMS = [
         {
           id: 'motion-1',
+          num: '01',
           type: 'motion',
+          mediumLabel: 'Handmade Rig · Study 01',
+          tag: 'Timelapse / Motionlapse',
           title: 'A different kind of camera rig',
-          description: 'Timelapse and motionlapse using rolling and turning devices made from LEGO Technic and salvaged VCR parts. A handmade approach to moving through time. Study 01.',
+          description: 'Timelapse and motionlapse driven by rolling, turning mechanisms built from LEGO Technic and salvaged VCR parts. A handmade way of moving through time.',
           url: 'https://youtu.be/DqWV30StrGM'
         },
         {
           id: 'motion-2',
+          num: '02',
           type: 'motion',
+          mediumLabel: 'Handmade Rig · Study 02',
+          tag: 'Timelapse / Motionlapse',
           title: 'Taking the long way around',
-          description: 'A second exploration of timelapse and motionlapse, using DIY rolling and turning devices made with LEGO Technic and VCR parts. Study 02.',
+          description: 'Second study in DIY mechanical camera movement — slow arcs and rotational drift powered by repurposed VCR gears and LEGO Technic.',
           url: 'https://youtu.be/Ay3ds71kEYs'
         },
         {
           id: 'motion-3',
+          num: '03',
           type: 'motion',
+          mediumLabel: 'Handmade Rig · Study 03',
+          tag: 'Timelapse / Motionlapse',
           title: 'Small mechanisms. Shifting perspectives.',
-          description: 'More experiments in camera movement and compressed time, driven by handmade devices built from LEGO Technic and repurposed VCR components. Study 03.',
+          description: 'Compressed hours and delicate physical motion, letting tiny analogue rigs dictate the choreography of the frame.',
           url: 'https://youtu.be/U5AuPGTjAxc'
         },
         {
           id: 'slitscan-1',
+          num: '04',
           type: 'slitscan',
+          mediumLabel: 'Slitscan · Study 01',
+          tag: 'Time / Image Experiment',
           title: 'Time, one slice at a time',
-          description: 'Slitscan experiment 01. Exploring what happens when an image is assembled from different moments instead of a single instant.',
+          description: 'Assembling a single frame out of sequential moments rather than one shutter instant — turning duration into visual architecture.',
           url: 'https://youtu.be/vtX8yjeMddk'
         },
         {
           id: 'slitscan-2',
+          num: '05',
           type: 'slitscan',
+          mediumLabel: 'Slitscan · Study 02',
+          tag: 'Time / Image Experiment',
           title: 'The shape of a passing moment',
-          description: 'Slitscan experiment 02. An investigation into the relationship between movement, duration, and the recorded image.',
+          description: 'An investigation into movement, speed, and duration where every passing subject leaves a sculptural contour across the screen.',
           url: 'https://youtu.be/qgk3I9wtoms'
         },
         {
           id: 'slitscan-3',
+          num: '06',
           type: 'slitscan',
+          mediumLabel: 'Slitscan · Study 03',
+          tag: 'Time / Image Experiment',
           title: 'Reality, slightly rearranged',
-          description: 'Slitscan experiment 03. Using time as an image-making material, and letting the process reveal unexpected forms.',
+          description: 'Treating time as raw photographic clay and letting the slitscan algorithm surface forms the naked eye never catches.',
           url: 'https://youtu.be/swBljF_xblY'
-        },
-        {
-          id: 'bigfoot',
-          type: 'code',
-          title: 'Bigfoot Arcade Runner',
-          description: 'A playable arcade runner and an experiment in vibe coding. Follow a strange idea all the way to something you can actually play. Open the game and take Bigfoot for a run.',
-          url: 'https://frasay.github.io/bigfoot-arcade/'
         }
       ];
 
-      const TYPE_INFO = {
-        motion: { tag: 'Timelapse / Motionlapse' },
-        slitscan: { tag: 'Time / Image experiments' },
-        code: { tag: 'Vibe coding / Playable ideas' }
-      };
-
-      let sculpture = null;
-      let currentDialog = null;
-      let previousFocus = null;
+      const ARCHIVE_ENTRIES = [
+        ...FILMS.map(f => ({
+          num: f.num,
+          title: f.title,
+          medium: f.mediumLabel,
+          year: 'Film',
+          kind: 'film',
+          film: f,
+          thumb: `https://i.ytimg.com/vi/${youtubeID(f.url)}/hqdefault.jpg`
+        })),
+        {
+          num: '07',
+          title: 'Bigfoot Arcade Runner',
+          medium: 'AI Vibe Coding · Playable Game',
+          year: 'Web',
+          kind: 'link',
+          url: 'https://frasay.github.io/bigfoot-arcade/',
+          previewColor: '#C8F135',
+          previewBg: '#0A0A0B',
+          previewLabel: 'BIGFOOT ARCADE · PLAY'
+        },
+        {
+          num: '08',
+          title: 'Aucklandia — City Guide & Musings',
+          medium: 'Web Architecture · Sister Brand',
+          year: 'Editorial',
+          kind: 'link',
+          url: 'https://aucklandia.com',
+          previewColor: '#D95326',
+          previewBg: '#F2EFE7',
+          previewLabel: 'AUCKLANDIA · TĀMAKI'
+        }
+      ];
 
       function youtubeID(url) {
-        if (!url) return null;
         try {
           const u = new URL(url);
           if (u.hostname.includes('youtu.be')) return u.pathname.slice(1);
           if (u.hostname.includes('youtube.com')) return u.searchParams.get('v');
-          return null;
-        } catch {
-          return null;
+        } catch {}
+        return null;
+      }
+
+      /* =====================================================================
+         2. DUAL-MODE THEME ENGINE (CIRCULAR VIEW-TRANSITION WIPE)
+         ===================================================================== */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const modeEyebrow = document.getElementById('mode-eyebrow');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function syncThemeUI() {
+        const isObsidian = rootEl.getAttribute('data-theme') === 'obsidian';
+        themeBtn.textContent = isObsidian ? '○ Daylight' : '● Obsidian';
+        modeEyebrow.textContent = isObsidian
+          ? 'EXHIBITION 2026 · OBSIDIAN SCREENING & LAB'
+          : 'EXHIBITION 2026 · DAYLIGHT GALLERY';
+        metaThemeColor.setAttribute('content', isObsidian ? '#0A0A0B' : '#F5F5F2');
+      }
+
+      const savedTheme = (() => { try { return localStorage.getItem('gf-theme'); } catch { return null; } })();
+      if (savedTheme === 'obsidian' || savedTheme === 'daylight') {
+        rootEl.setAttribute('data-theme', savedTheme);
+      }
+      syncThemeUI();
+
+      themeBtn.addEventListener('click', (evt) => {
+        const next = rootEl.getAttribute('data-theme') === 'obsidian' ? 'daylight' : 'obsidian';
+        const rect = evt.currentTarget.getBoundingClientRect();
+        rootEl.style.setProperty('--vt-x', `${rect.left + rect.width / 2}px`);
+        rootEl.style.setProperty('--vt-y', `${rect.top + rect.height / 2}px`);
+
+        const apply = () => {
+          rootEl.setAttribute('data-theme', next);
+          try { localStorage.setItem('gf-theme', next); } catch {}
+          syncThemeUI();
+        };
+
+        if (document.startViewTransition && !reducedMotion.matches) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
         }
-      }
+      });
 
-      function openDialog(dialog) {
-        if (currentDialog) return;
-        previousFocus = document.activeElement;
-        dialog.showModal();
-        currentDialog = dialog;
-        document.body.style.overflow = 'hidden';
-      }
+      /* =====================================================================
+         3. RENDER FILM GALLERY + FILTERING
+         ===================================================================== */
+      let activeFilter = 'all';
+      const filmGallery = document.getElementById('film-gallery');
 
-      function closeDialog(dialog) {
-        if (!dialog.open) return;
-        dialog.close();
-        currentDialog = null;
-        document.body.style.overflow = '';
-        if (previousFocus && previousFocus.focus) {
-          previousFocus.focus();
-        }
-      }
-
-      // Gallery rendering
-      function renderGallery() {
-        const gallery = document.getElementById('gallery');
-        const fragment = document.createDocumentFragment();
-
-        PROJECTS.forEach((project, index) => {
-          const item = document.createElement('div');
-          item.className = `gallery-item ${project.type === 'code' ? 'code-project' : ''}`;
-
-          if (project.type === 'code') {
-            item.innerHTML = `
-              <div class="code-visual">
-                <span class="accent-char">{ ↗ }</span>
-                <span style="font-size: 12px; text-transform: uppercase; color: #8b8b7d;">Creative code / Live experiment</span>
-              </div>
-              <div class="code-detail">
-                <h3>${project.title}</h3>
-                <p>${project.description}</p>
-                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="button primary">Explore experiment ↗</a>
-              </div>
-            `;
-          } else {
-            const id = youtubeID(project.url);
-            item.innerHTML = `
-              <div class="card-visual" style="cursor: pointer;">
-                <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-                <div class="card-overlay">
-                  <div>
-                    <span class="card-label">${project.type === 'motion' ? 'Handmade motion' : 'Slitscan study'}</span>
-                  </div>
-                  <span class="card-label" style="align-self: flex-start;">Watch the experiment</span>
-                </div>
-                <div class="play-button">▶</div>
-              </div>
-              <div class="card-meta">${TYPE_INFO[project.type].tag}</div>
-              <h3 class="card-title">${project.title}</h3>
-              <span style="font-size: 11px; color: #8b8b7d;">${String(index + 1).padStart(2, '0')}</span>
-            `;
-            item.style.cursor = 'pointer';
-            item.addEventListener('click', () => openProject(project));
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
           }
+        });
+      }, { threshold: 0.12 });
 
-          fragment.appendChild(item);
+      function renderFilms() {
+        const list = FILMS.filter(f => activeFilter === 'all' || f.type === activeFilter);
+        const frag = document.createDocumentFragment();
+
+        list.forEach(film => {
+          const id = youtubeID(film.url);
+          const card = document.createElement('article');
+          card.className = 'film-card gf-scroll-plate reveal-plate';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Screen ${film.title}`);
+
+          card.innerHTML = `
+            <div class="film-card-head">
+              <span class="study-num">${film.num} / ${film.type === 'motion' ? 'RIG' : 'SLITSCAN'}</span>
+              <span>${film.tag}</span>
+            </div>
+            <div class="film-frame">
+              <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${film.title}" loading="lazy" decoding="async" />
+              <span class="screen-pill">▶ Screen Film</span>
+            </div>
+            <div class="film-card-body">
+              <div class="film-card-title-row">
+                <h3 class="film-title">${film.title}</h3>
+              </div>
+              <p class="film-caption">${film.description}</p>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openFilmModal(film));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openFilmModal(film);
+            }
+          });
+
+          frag.appendChild(card);
+          revealObserver.observe(card);
         });
 
-        gallery.replaceChildren(fragment);
-        document.getElementById('collection-count').textContent = `${PROJECTS.length.toString().padStart(2, '0')} experiments & counting ↗`;
+        filmGallery.replaceChildren(frag);
       }
 
-      function openProject(project) {
-        const dialog = document.getElementById('project-dialog');
-        const typeEl = document.getElementById('project-type');
-        const titleEl = document.getElementById('project-title');
-        const bodyEl = document.getElementById('project-body');
-        const descEl = document.getElementById('project-description');
-        const linkEl = document.getElementById('project-link');
-
-        typeEl.textContent = TYPE_INFO[project.type].tag;
-        titleEl.textContent = project.title;
-        descEl.textContent = project.description;
-        linkEl.href = project.url;
-
-        bodyEl.innerHTML = '';
-        const id = youtubeID(project.url);
-        if (id) {
-          const consent = document.createElement('div');
-          consent.style.cssText = 'text-align: center; max-width: 500px;';
-          consent.innerHTML = `
-            <p style="margin-bottom: 12px; font-weight: 500;">A little window into the experiment.</p>
-            <p style="margin-bottom: 20px; font-size: 13px; color: #a8a89a;">Loading the player connects to YouTube. The original video link remains available below.</p>
-          `;
-          const btn = document.createElement('button');
-          btn.className = 'button primary';
-          btn.textContent = 'Load video ▶';
-          btn.addEventListener('click', () => {
-            const iframe = document.createElement('iframe');
-            iframe.style.cssText = 'width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 8px;';
-            iframe.allow = 'autoplay; encrypted-media; fullscreen';
-            iframe.allowFullscreen = true;
-            iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-            bodyEl.replaceChildren(iframe);
+      document.querySelectorAll('[data-film-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filmFilter;
+          document.querySelectorAll('[data-film-filter]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b.dataset.filmFilter === activeFilter));
           });
-          consent.appendChild(btn);
-          bodyEl.appendChild(consent);
+          renderFilms();
+        });
+      });
+
+      /* =====================================================================
+         4. ARCHIVE INDEX + LERPED CURSOR PREVIEW PORTAL
+         ===================================================================== */
+      const archiveLedger = document.getElementById('archive-ledger');
+      const portal = document.getElementById('cursor-portal');
+      const portalMedia = document.getElementById('portal-media');
+      const portalTag = document.getElementById('portal-tag');
+      const portalAction = document.getElementById('portal-action');
+
+      let pTargetX = 0, pTargetY = 0, pCurX = 0, pCurY = 0, pActive = false;
+
+      function tickPortal() {
+        if (!pActive) return;
+        pCurX += (pTargetX - pCurX) * 0.14;
+        pCurY += (pTargetY - pCurY) * 0.14;
+        const offsetX = pCurX > window.innerWidth * 0.65 ? -160 : 160;
+        portal.style.left = `${pCurX + offsetX}px`;
+        portal.style.top = `${pCurY - 12}px`;
+        requestAnimationFrame(tickPortal);
+      }
+
+      function renderArchive() {
+        const frag = document.createDocumentFragment();
+        ARCHIVE_ENTRIES.forEach(entry => {
+          const row = document.createElement('div');
+          row.className = 'archive-row';
+          row.tabIndex = 0;
+          row.setAttribute('role', 'button');
+          row.innerHTML = `
+            <span class="archive-num">${entry.num}</span>
+            <span class="archive-name">${entry.title}</span>
+            <span class="archive-medium">${entry.medium}</span>
+            <span class="archive-year">${entry.year}</span>
+            <span class="archive-arrow">${entry.kind === 'film' ? '▶' : '↗'}</span>
+          `;
+
+          const activate = () => {
+            if (entry.kind === 'film') openFilmModal(entry.film);
+            else window.open(entry.url, '_blank', 'noopener,noreferrer');
+          };
+
+          row.addEventListener('click', activate);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+          });
+
+          row.addEventListener('mouseenter', (e) => {
+            if (reducedMotion.matches) return;
+            portalTag.textContent = entry.medium;
+            portalAction.textContent = entry.kind === 'film' ? 'SCREEN ▶' : 'OPEN ↗';
+            if (entry.thumb) {
+              portalMedia.innerHTML = `<img src="${entry.thumb}" alt="" />`;
+            } else {
+              portalMedia.innerHTML = `<svg viewBox="0 0 268 146" style="width:100%;height:100%;display:block;">
+                <rect width="268" height="146" fill="${entry.previewBg}"/>
+                <circle cx="198" cy="64" r="38" fill="${entry.previewColor}" opacity="0.9"/>
+                <text x="16" y="128" fill="${entry.previewBg === '#0A0A0B' ? '#F2F1EC' : '#0F1112'}" font-family="monospace" font-size="10">${entry.previewLabel}</text>
+              </svg>`;
+            }
+            pCurX = pTargetX = e.clientX;
+            pCurY = pTargetY = e.clientY;
+            portal.classList.add('visible');
+            if (!pActive) {
+              pActive = true;
+              requestAnimationFrame(tickPortal);
+            }
+          });
+
+          row.addEventListener('mousemove', (e) => {
+            pTargetX = e.clientX;
+            pTargetY = e.clientY;
+          });
+
+          row.addEventListener('mouseleave', () => {
+            portal.classList.remove('visible');
+            pActive = false;
+          });
+
+          frag.appendChild(row);
+        });
+        archiveLedger.replaceChildren(frag);
+      }
+
+      /* =====================================================================
+         5. OBSIDIAN CINEMA SCREENING LIGHTBOX (<dialog>)
+         ===================================================================== */
+      const projectDialog = document.getElementById('project-dialog');
+      const projectStage = document.getElementById('project-stage');
+      const projectType = document.getElementById('project-type');
+      const projectTitle = document.getElementById('project-title');
+      const projectDesc = document.getElementById('project-description');
+      const projectLink = document.getElementById('project-link');
+
+      function openFilmModal(film) {
+        const id = youtubeID(film.url);
+        projectType.textContent = `${film.num} · ${film.mediumLabel}`;
+        projectTitle.textContent = film.title;
+        projectDesc.textContent = film.description;
+        projectLink.href = film.url;
+
+        projectStage.innerHTML = '';
+        if (id) {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`;
+          iframe.title = film.title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+          iframe.allowFullscreen = true;
+          projectStage.appendChild(iframe);
         }
 
-        openDialog(dialog);
+        projectDialog.showModal();
       }
 
-      // Canvas animation
-      function initCanvas() {
+      function teardownFilm() {
+        projectStage.innerHTML = '';
+      }
+
+      projectDialog.addEventListener('close', teardownFilm);
+      projectDialog.addEventListener('click', (e) => {
+        if (e.target === projectDialog) projectDialog.close();
+      });
+
+      /* =====================================================================
+         6. WORKING CLIENT-SIDE IDEA LAB / WHAT-IF MACHINE
+         ===================================================================== */
+      const labDialog = document.getElementById('lab-dialog');
+      const labForm = document.getElementById('lab-form');
+      const ideaInput = document.getElementById('idea-input');
+      const ideaMedium = document.getElementById('idea-medium');
+      const labStatus = document.getElementById('lab-status');
+      const labResults = document.getElementById('lab-results');
+
+      document.querySelectorAll('[data-open-lab]').forEach(btn => {
+        btn.addEventListener('click', () => labDialog.showModal());
+      });
+
+      document.querySelectorAll('[data-close-dialog]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dlg = btn.closest('dialog');
+          if (dlg && dlg.open) dlg.close();
+        });
+      });
+
+      labDialog.addEventListener('click', (e) => {
+        if (e.target === labDialog) labDialog.close();
+      });
+
+      document.querySelectorAll('[data-seed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ideaInput.value = btn.dataset.seed;
+          ideaInput.focus();
+        });
+      });
+
+      function synthesizeDirections(rawPrompt, medium) {
+        const clean = rawPrompt.trim().replace(/\s+/g, ' ');
+        const words = clean.replace(/[^a-zA-Z0-9\s'-]/g, '').split(/\s+/).filter(w => w.length > 3);
+        const anchor = words.slice(0, 3).join(' ') || 'the ordinary moment';
+        const focus = medium === 'Surprise me' ? 'cross-medium study' : medium.toLowerCase();
+
+        return [
+          {
+            num: '01 / FILM STUDY',
+            title: `Slitscan & Mechanical Drift: ${anchor}`,
+            note: `Mount a slow rotational rig on a single fixed threshold connected to "${clean.slice(0, 82)}${clean.length > 82 ? '…' : ''}". Shoot 40 minutes at 2fps, then slice time horizontally so movement turns into sculpture.`,
+            constraint: 'Constraint: 1 lens, 1 handmade gear ratio, ambient field audio only.'
+          },
+          {
+            num: '02 / VIBE-CODED INSTRUMENT',
+            title: `Interactive Browser Toy (${focus})`,
+            note: `Build a single-screen HTML5 Canvas prototype where pointer velocity scrubs through layers of "${anchor}" — shifting tempo, visual grain, and soundscape with zero instructions on screen.`,
+            constraint: 'Constraint: Ship a playable URL in one Sunday afternoon sprint.'
+          },
+          {
+            num: '03 / EDITORIAL & LIVE PROTOTYPE',
+            title: `Field Notebook & 60-Minute Workshop`,
+            note: `Turn "${clean.slice(0, 74)}${clean.length > 74 ? '…' : ''}" into three provocations on printed cards — pair an AI rapid-sketch loop with physical photography to surface one unexpected angle worth making real.`,
+            constraint: 'Constraint: No slide decks; every participant leaves with a tangible artifact.'
+          }
+        ];
+      }
+
+      labForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const prompt = ideaInput.value.trim();
+        if (prompt.length < 6) return;
+
+        const medium = ideaMedium.value;
+        const directions = synthesizeDirections(prompt, medium);
+        labStatus.textContent = `● SYNTHESIZED 03 DIRECTIONS · LENS: ${medium.toUpperCase()}`;
+
+        labResults.innerHTML = directions.map(d => `
+          <div class="lab-result-card">
+            <span class="font-mono" style="font-size: 10px; color: #C8F135; letter-spacing: 0.09em;">${d.num}</span>
+            <h3 class="font-serif" style="font-size: 20px; font-style: italic; line-height: 1.15; color: #F2F1EC;">${d.title}</h3>
+            <p style="font-size: 13px; color: #A4A6AA; line-height: 1.6;">${d.note}</p>
+            <p class="font-mono" style="font-size: 10.5px; color: #D4A359; margin-top: auto; padding-top: 8px; border-top: 1px solid #26282C;">${d.constraint}</p>
+          </div>
+        `).join('');
+      });
+
+      /* =====================================================================
+         7. DUAL-MODE INTERACTIVE 3D WIREFRAME SCULPTURE (PAUSES OFFSCREEN)
+         ===================================================================== */
+      function initSculpture() {
         const canvas = document.getElementById('sculpture');
         const ctx = canvas.getContext('2d');
+        const stage = document.getElementById('sculpture-stage');
+        const coordsEl = document.getElementById('sculpture-coords');
+        const toggleBtn = document.getElementById('motion-toggle');
         if (!ctx) return;
 
-        const stage = canvas.parentElement;
         let width = stage.clientWidth;
         let height = stage.clientHeight;
-        let dpr = window.devicePixelRatio || 1;
-        let paused = false;
-        let destroyed = false;
+        let paused = reducedMotion.matches;
+        let inView = true;
         let phase = 0;
-        let pointerX = 0;
-        let pointerY = 0;
-        let targetX = 0;
-        let targetY = 0;
-        let raf = null;
-        let lastTime = 0;
+        let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
+        let raf = null, lastTime = 0;
 
-        const btn = document.getElementById('motion-toggle');
+        toggleBtn.textContent = paused ? 'Play Motion ▷' : 'Pause Motion Ⅱ';
+        toggleBtn.setAttribute('aria-pressed', String(paused));
 
         function resize() {
           width = stage.clientWidth;
           height = stage.clientHeight;
-          dpr = window.devicePixelRatio || 1;
-          canvas.width = width * dpr;
-          canvas.height = height * dpr;
-          ctx.scale(dpr, dpr);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
         function draw() {
+          const isObsidian = rootEl.getAttribute('data-theme') === 'obsidian';
           ctx.clearRect(0, 0, width, height);
 
-          // Subtle background
-          const grad = ctx.createRadialGradient(width * 0.5, height * 0.45, 0, width * 0.5, height * 0.45, width * 0.5);
-          grad.addColorStop(0, 'rgba(180, 162, 131, 0.08)');
-          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, width, height);
-
-          // Grid pattern
-          ctx.strokeStyle = 'rgba(168, 168, 154, 0.08)';
-          ctx.lineWidth = 0.5;
-          for (let x = 20; x < width; x += 50) {
-            for (let y = 25; y < height; y += 50) {
+          // Architectural Registration Marks
+          ctx.strokeStyle = isObsidian ? 'rgba(242, 241, 236, 0.08)' : 'rgba(15, 17, 18, 0.09)';
+          ctx.lineWidth = 0.75;
+          for (let x = 28; x < width; x += 56) {
+            for (let y = 28; y < height; y += 56) {
               ctx.beginPath();
-              ctx.moveTo(x - 2, y);
-              ctx.lineTo(x + 2, y);
-              ctx.moveTo(x, y - 2);
-              ctx.lineTo(x, y + 2);
+              ctx.moveTo(x - 2.5, y); ctx.lineTo(x + 2.5, y);
+              ctx.moveTo(x, y - 2.5); ctx.lineTo(x, y + 2.5);
               ctx.stroke();
             }
           }
 
-          // 3D wireframe object
-          const centerX = width * 0.5;
-          const centerY = height * 0.45;
-          const scale = Math.min(width, height) / 500;
-
-          const ringCount = width < 500 ? 20 : 30;
-          const segmentCount = 24;
+          // 3D Torus-Time Sculpture
+          const cx = width * 0.5;
+          const cy = height * 0.5;
+          const scale = Math.min(width, height) / 420;
+          const ringCount = width < 440 ? 22 : 30;
+          const segCount = 24;
           const rings = [];
 
           for (let i = 0; i < ringCount; i++) {
             const angle = (i / ringCount) * Math.PI * 2;
-            const points = [];
+            const pts = [];
+            for (let j = 0; j <= segCount; j++) {
+              const v = (j / segCount) * Math.PI * 2;
+              const rx = Math.cos(angle) * (118 + Math.sin(v * 2 + phase) * 20);
+              const ry = Math.sin(angle) * (118 + Math.sin(v * 2 + phase) * 20);
+              const rz = Math.cos(v) * 58 + Math.sin(angle * 2 + phase * 0.35) * 28;
 
-            for (let j = 0; j <= segmentCount; j++) {
-              const vAngle = (j / segmentCount) * Math.PI * 2;
-              const rx = Math.cos(angle) * (120 + Math.sin(vAngle * 2 + phase) * 20);
-              const ry = Math.sin(angle) * (120 + Math.sin(vAngle * 2 + phase) * 20);
-              const rz = Math.cos(vAngle) * 60 + Math.sin(angle * 2 + phase * 0.3) * 30;
+              const rotY = ry * Math.cos(pointerY * 0.6) - rz * Math.sin(pointerY * 0.6);
+              const rotZ = ry * Math.sin(pointerY * 0.6) + rz * Math.cos(pointerY * 0.6);
+              const px = rx * Math.cos(pointerX * 0.6) + rotZ * Math.sin(pointerX * 0.6);
+              const pz = -rx * Math.sin(pointerX * 0.6) + rotZ * Math.cos(pointerX * 0.6);
+              const persp = 500 / (500 + pz);
 
-              const rotX = rx;
-              const rotY = ry * Math.cos(pointerY * 0.5) - rz * Math.sin(pointerY * 0.5);
-              const rotZ = ry * Math.sin(pointerY * 0.5) + rz * Math.cos(pointerY * 0.5);
-
-              const px = rotX * Math.cos(pointerX * 0.5) + rotZ * Math.sin(pointerX * 0.5);
-              const pz = -rotX * Math.sin(pointerX * 0.5) + rotZ * Math.cos(pointerX * 0.5);
-
-              const perspective = 500 / (500 + pz);
-              points.push({
-                x: centerX + px * perspective * scale,
-                y: centerY + rotY * perspective * scale,
-                z: pz
-              });
+              pts.push({ x: cx + px * persp * scale, y: cy + rotY * persp * scale, z: pz });
             }
-
-            rings.push({ angle, points, avgZ: points.reduce((a, p) => a + p.z, 0) / points.length });
+            rings.push({ idx: i, pts, avgZ: pts.reduce((a, p) => a + p.z, 0) / pts.length });
           }
 
-          // Sort by depth
           rings.sort((a, b) => b.avgZ - a.avgZ);
 
-          // Draw rings
           rings.forEach(ring => {
-            const brightness = Math.max(0, Math.min(1, (300 - ring.avgZ) / 600));
-            ctx.strokeStyle = `hsla(76, 45%, ${40 + brightness * 40}%, ${0.3 + brightness * 0.5})`;
-            ctx.lineWidth = 0.8 + brightness * 0.6;
-            ctx.beginPath();
-            const p = ring.points[0];
-            ctx.moveTo(p.x, p.y);
-            for (let i = 1; i < ring.points.length; i++) {
-              const pt = ring.points[i];
-              ctx.lineTo(pt.x, pt.y);
+            const b = Math.max(0, Math.min(1, (260 - ring.avgZ) / 520));
+            const isFocal = ring.idx === 0 || ring.idx === Math.floor(ringCount / 2);
+            if (isFocal) {
+              ctx.strokeStyle = isObsidian ? `rgba(200, 241, 53, ${0.45 + b * 0.5})` : `rgba(214, 51, 31, ${0.45 + b * 0.5})`;
+              ctx.lineWidth = 1.2 + b * 0.5;
+            } else {
+              ctx.strokeStyle = isObsidian
+                ? `rgba(242, 241, 236, ${0.14 + b * 0.42})`
+                : `rgba(15, 17, 18, ${0.14 + b * 0.46})`;
+              ctx.lineWidth = 0.65 + b * 0.5;
             }
+            ctx.beginPath();
+            ctx.moveTo(ring.pts[0].x, ring.pts[0].y);
+            for (let k = 1; k < ring.pts.length; k++) ctx.lineTo(ring.pts[k].x, ring.pts[k].y);
             ctx.stroke();
           });
+
+          // Subtle 35mm grain specks strictly in Obsidian mode
+          if (isObsidian && !paused) {
+            ctx.fillStyle = 'rgba(242, 241, 236, 0.04)';
+            for (let g = 0; g < 55; g++) {
+              ctx.fillRect(Math.random() * width, Math.random() * height, 1.2, 1.2);
+            }
+          }
         }
 
-        function frame(time) {
+        function tick(time) {
           raf = null;
-          if (destroyed) return;
-
-          const delta = lastTime ? time - lastTime : 16;
+          if (!inView || document.hidden) return;
+          const dt = lastTime ? Math.min(48, time - lastTime) : 16;
           lastTime = time;
 
           if (!paused) {
-            phase += delta * 0.0005;
-            const smoothing = Math.min(1, delta / 200);
-            pointerX += (targetX - pointerX) * smoothing;
-            pointerY += (targetY - pointerY) * smoothing;
+            phase += dt * 0.00055;
+            const s = Math.min(1, dt / 180);
+            pointerX += (targetX - pointerX) * s;
+            pointerY += (targetY - pointerY) * s;
           }
-
           draw();
-          schedule();
+          if (!paused) raf = requestAnimationFrame(tick);
         }
 
-        function schedule() {
-          if (!raf && !destroyed && !document.hidden) {
-            raf = requestAnimationFrame(frame);
+        function kick() {
+          if (!raf && inView && !document.hidden) {
+            lastTime = 0;
+            raf = requestAnimationFrame(tick);
           }
         }
 
-        resize();
-
-        stage.addEventListener('pointermove', e => {
-          const rect = stage.getBoundingClientRect();
-          targetX = (e.clientX - rect.left) / rect.width - 0.5;
-          targetY = (e.clientY - rect.top) / rect.height - 0.5;
+        stage.addEventListener('pointermove', (e) => {
+          const r = stage.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width;
+          const ny = (e.clientY - r.top) / r.height;
+          targetX = nx - 0.5;
+          targetY = ny - 0.5;
+          coordsEl.textContent = `X:${String(Math.round(nx * 100)).padStart(3, '0')} Y:${String(Math.round(ny * 100)).padStart(3, '0')}`;
+          if (paused) draw();
         }, { passive: true });
 
         stage.addEventListener('pointerleave', () => {
@@ -818,85 +2036,58 @@
           targetY = 0;
         });
 
-        btn.addEventListener('click', () => {
+        toggleBtn.addEventListener('click', () => {
           paused = !paused;
-          btn.textContent = paused ? 'Play motion ▷' : 'Pause motion Ⅱ';
-          btn.setAttribute('aria-pressed', paused);
-          lastTime = 0;
+          toggleBtn.textContent = paused ? 'Play Motion ▷' : 'Pause Motion Ⅱ';
+          toggleBtn.setAttribute('aria-pressed', String(paused));
+          if (!paused) kick();
+          else draw();
         });
 
-        window.addEventListener('resize', () => {
-          resize();
-        }, { passive: true });
+        new IntersectionObserver((entries) => {
+          inView = entries[0].isIntersecting;
+          if (inView && !paused) kick();
+        }, { threshold: 0.05 }).observe(stage);
 
-        document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) schedule();
-        });
+        window.addEventListener('resize', () => { resize(); draw(); }, { passive: true });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && !paused) kick(); });
+        new MutationObserver(() => draw()).observe(rootEl, { attributes: true, attributeFilter: ['data-theme'] });
 
-        schedule();
-
-        return {
-          destroy() {
-            destroyed = true;
-            if (raf) cancelAnimationFrame(raf);
-          }
-        };
+        resize();
+        draw();
+        if (!paused) kick();
       }
 
-      // Dialog management
-      document.querySelectorAll('[data-open-lab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openDialog(document.getElementById('lab-dialog'));
+      /* =====================================================================
+         8. SUBTLE MAGNETIC CONTROLS + SCROLL PROGRESS + INIT
+         ===================================================================== */
+      if (!reducedMotion.matches) {
+        document.querySelectorAll('.magnetic').forEach(el => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+            const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = '';
+          });
         });
-      });
+      }
 
-      document.querySelectorAll('[data-close-dialog]').forEach(btn => {
-        btn.addEventListener('click', e => {
-          const dialog = e.target.closest('dialog');
-          if (dialog) closeDialog(dialog);
-        });
-      });
-
-      document.querySelectorAll('dialog').forEach(dialog => {
-        dialog.addEventListener('click', e => {
-          if (e.target === dialog) closeDialog(dialog);
-        });
-        dialog.addEventListener('keydown', e => {
-          if (e.key === 'Escape') closeDialog(dialog);
-        });
-      });
-
-      // Seed buttons
-      document.querySelectorAll('[data-seed]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('idea-input').value = btn.dataset.seed;
-          document.getElementById('idea-input').focus();
-        });
-      });
-
-      // Year
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // Scroll progress
+      const progressBar = document.getElementById('scroll-progress');
       window.addEventListener('scroll', () => {
         const total = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = total > 0 ? window.scrollY / total : 0;
-        document.querySelector('.scroll-progress').style.width = (progress * 100) + '%';
+        const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
+        progressBar.style.width = `${pct}%`;
       }, { passive: true });
 
-      // Initialize
-      renderGallery();
-      sculpture = initCanvas();
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('hero-work-count').textContent = String(FILMS.length + 1).padStart(2, '0');
 
-      // Cleanup
-      window.addEventListener('pagehide', () => {
-        if (sculpture) sculpture.destroy();
-      });
-
-      // About link visibility
-      if (document.getElementById('about')) {
-        document.querySelector('.about-link').style.display = 'block';
-      }
+      renderFilms();
+      renderArchive();
+      initSculpture();
     })();
   </script>
 </body>

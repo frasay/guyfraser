@@ -1,0 +1,180 @@
+/* ==========================================================================
+   guyfraser.com — Framework-Agnostic Design Tokens & Tailwind v4 @theme
+   Direction: Dual-Mode European Gallery Synthesis
+   Modes: Daylight Gallery (:root) ↔ Obsidian Lab / Screening ([data-theme="obsidian"])
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Daylight Gallery Palette (Default) --- */
+  --gf-bg-canvas: #F5F5F2;
+  --gf-bg-surface: #FFFFFF;
+  --gf-bg-subtle: #ECEFEB;
+
+  --gf-ink-primary: #0F1112;
+  --gf-ink-secondary: #4E5356;
+  --gf-ink-muted: #6D7275;
+
+  --gf-border-hairline: #D6D8D4;
+  --gf-border-strong: #0F1112;
+
+  --gf-accent-primary: #D6331F;      /* Exhibition Vermilion */
+  --gf-accent-primary-ink: #FFFFFF;
+  --gf-accent-editorial: #7A1F2B;    /* Cahiers Burgundy */
+  --gf-accent-secondary: #234B6E;    /* Glacial Cobalt */
+  --gf-accent-tungsten: #8C6A4A;     /* Warm Gallery Bronze */
+
+  /* --- Typography Stacks --- */
+  --gf-font-sans: 'Neue Haas Grotesk Display Pro', 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gf-font-serif: 'Instrument Serif', 'Bodoni Moda', 'Didot', 'Iowan Old Style', Georgia, serif;
+  --gf-font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* --- Fluid Type Scale --- */
+  --gf-text-display: clamp(2.75rem, 6.2vw, 5.75rem);
+  --gf-text-h1: clamp(2rem, 3.8vw, 3.5rem);
+  --gf-text-h2: clamp(1.375rem, 2.2vw, 2rem);
+  --gf-text-lead: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  --gf-text-body: 1rem;
+  --gf-text-meta: 0.75rem;
+
+  /* --- 12-Column Swiss Grid & Spacing (Shared Sister-Brand Spine) --- */
+  --gf-container-max: 90rem; /* 1440px */
+  --gf-gutter: clamp(1rem, 1.8vw, 1.5rem);
+  --gf-margin-x: clamp(1.25rem, 4vw, 4rem);
+  --gf-space-section: clamp(4.5rem, 10vw, 9rem);
+  --gf-radius-none: 0px;
+  --gf-radius-sharp: 2px;
+  --gf-radius-card: 4px;
+
+  /* --- Motion Physics --- */
+  --gf-ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --gf-ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+  --gf-ease-mechanical: cubic-bezier(0.4, 0, 0.2, 1);
+  --gf-dur-fast: 220ms;
+  --gf-dur-base: 480ms;
+  --gf-dur-slow: 820ms;
+}
+
+/* --- Obsidian Lab / Screening Room Mode --- */
+[data-theme="obsidian"] {
+  color-scheme: dark;
+
+  --gf-bg-canvas: #0A0A0B;
+  --gf-bg-surface: #141517;
+  --gf-bg-subtle: #1C1E21;
+
+  --gf-ink-primary: #F2F1EC;
+  --gf-ink-secondary: #A4A6AA;
+  --gf-ink-muted: #7A7D82;
+
+  --gf-border-hairline: #26282C;
+  --gf-border-strong: #F2F1EC;
+
+  --gf-accent-primary: #C8F135;      /* Phosphor Lime — AI Lab Signal */
+  --gf-accent-primary-ink: #0A0A0B;
+  --gf-accent-editorial: #E84C38;    /* Screening Vermilion (REC) */
+  --gf-accent-secondary: #D4A359;    /* Projector Tungsten */
+  --gf-accent-tungsten: #D4A359;
+}
+
+/* ==========================================================================
+   Tailwind CSS v4 @theme Mapping (Uncomment when importing in Tailwind v4)
+   ==========================================================================
+@theme {
+  --color-canvas: var(--gf-bg-canvas);
+  --color-surface: var(--gf-bg-surface);
+  --color-subtle: var(--gf-bg-subtle);
+  --color-ink: var(--gf-ink-primary);
+  --color-ink-secondary: var(--gf-ink-secondary);
+  --color-ink-muted: var(--gf-ink-muted);
+  --color-hairline: var(--gf-border-hairline);
+  --color-accent: var(--gf-accent-primary);
+  --color-accent-ink: var(--gf-accent-primary-ink);
+  --color-editorial: var(--gf-accent-editorial);
+
+  --font-sans: var(--gf-font-sans);
+  --font-serif: var(--gf-font-serif);
+  --font-mono: var(--gf-font-mono);
+
+  --ease-architectural: var(--gf-ease-architectural);
+  --ease-cinema: var(--gf-ease-cinema);
+}
+*/
+
+/* ==========================================================================
+   Cutting-Edge Native CSS Primitives (Scroll-Driven, View Transitions, Dialog)
+   ========================================================================== */
+
+/* 1. Circular View-Transition Wipe for Daylight ↔ Obsidian Theme Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  clip-path: circle(0% at var(--vt-x, 90%) var(--vt-y, 4%));
+  animation: gf-theme-wipe 680ms var(--gf-ease-architectural) forwards;
+}
+
+@keyframes gf-theme-wipe {
+  to {
+    clip-path: circle(150% at var(--vt-x, 90%) var(--vt-y, 4%));
+  }
+}
+
+/* 2. Native CSS Scroll-Driven Gallery Plate Reveal (Progressive Enhancement) */
+@supports (animation-timeline: view()) {
+  .gf-scroll-plate {
+    animation: gf-plate-unveil linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 32%;
+  }
+
+  @keyframes gf-plate-unveil {
+    from {
+      opacity: 0.25;
+      clip-path: inset(10% 0 0 0);
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+    }
+  }
+}
+
+/* 3. Native <dialog> Cinema Lightbox Animation */
+dialog.gf-cinema-modal {
+  opacity: 0;
+  transform: scale(0.97) translateY(12px);
+  transition:
+    opacity var(--gf-dur-base) var(--gf-ease-cinema),
+    transform var(--gf-dur-base) var(--gf-ease-cinema),
+    display var(--gf-dur-base) allow-discrete,
+    overlay var(--gf-dur-base) allow-discrete;
+}
+
+dialog.gf-cinema-modal[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  dialog.gf-cinema-modal[open] {
+    opacity: 0;
+    transform: scale(0.97) translateY(12px);
+  }
+}
+
+/* 4. Accessibility & Reduced Motion Parity */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
