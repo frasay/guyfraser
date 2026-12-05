@@ -1646,13 +1646,13 @@
 
       /* =====================================================================
          0. FORMGATE CONFIGURATION
-            Uses your live FormGate Cloudflare Worker. `demo-site` already
-            allows https://frasay.github.io out of the box; swap `siteKey`
-            to a dedicated key (e.g. "guyfraser") once created in FormGate Admin.
+            Dedicated site key for guyfraser.com (register public_key
+            "guyfraser" in FormGate Admin with allowed origins
+            https://frasay.github.io and https://guyfraser.com).
          ===================================================================== */
       const FORMGATE_CONFIG = {
         endpoint: 'https://formgate-worker.formgate-worker.workers.dev/submit',
-        siteKey: 'demo-site'
+        siteKey: 'fg_guyfraser_site'
       };
 
       /* =====================================================================
